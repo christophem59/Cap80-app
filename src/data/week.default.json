@@ -1,5 +1,5 @@
 {
-  "note": "Semaine S13 — injectée depuis le bundle du 2026-11-16. Remplacement complet : le planning précédent n'est pas fusionné, il est écrasé.",
+  "note": "Semaine S14 — injectée depuis le bundle du 2026-11-24. Remplacement complet : le planning précédent n'est pas fusionné, il est écrasé.",
   "days": [
     {
       "label": "Lundi",
@@ -10,8 +10,11 @@
         },
         {
           "slot": "dejeuner",
-          "recipeId": "gamelle-boeuf-carottes",
-          "portions": 1
+          "estimated": {
+            "kcal": 870,
+            "proteinG": 43,
+            "fiberG": 5
+          }
         },
         {
           "slot": "collation",
@@ -19,22 +22,8 @@
         },
         {
           "slot": "diner",
-          "recipeId": "diner-colin-poireaux-pdt",
+          "recipeId": "gamelle-roti-porc-four",
           "portions": 1
-        },
-        {
-          "slot": "collation",
-          "recipeId": "shaker-whey-eau"
-        },
-        {
-          "slot": "extra",
-          "foodId": "pomme",
-          "grams": 150
-        },
-        {
-          "slot": "extra",
-          "foodId": "kiwi",
-          "grams": 150
         }
       ]
     },
@@ -43,31 +32,30 @@
       "meals": [
         {
           "slot": "petit-dej",
-          "recipeId": "petit-dej-shaker-skyr"
+          "recipeId": "petit-dej-oeufs-pain"
         },
         {
           "slot": "dejeuner",
-          "recipeId": "gamelle-boeuf-carottes",
+          "recipeId": "gamelle-roti-porc-four",
           "portions": 1
         },
         {
           "slot": "collation",
-          "recipeId": "collation-fb-fruits-rouges"
+          "recipeId": "collation-fb-cacao-amandes"
         },
         {
           "slot": "diner",
-          "recipeId": "diner-steak-pdt-haricots-verts",
+          "recipeId": "gamelle-poulet-tikka",
           "portions": 1
+        },
+        {
+          "slot": "collation",
+          "recipeId": "shaker-whey-eau"
         },
         {
           "slot": "extra",
           "foodId": "kiwi",
           "grams": 150
-        },
-        {
-          "slot": "extra",
-          "foodId": "banane",
-          "grams": 120
         }
       ]
     },
@@ -76,16 +64,16 @@
       "meals": [
         {
           "slot": "petit-dej",
-          "recipeId": "petit-dej-oeufs-pain"
+          "recipeId": "petit-dej-shaker-skyr"
         },
         {
           "slot": "dejeuner",
-          "recipeId": "gamelle-boeuf-carottes",
+          "recipeId": "gamelle-roti-porc-four",
           "portions": 1
         },
         {
           "slot": "collation",
-          "recipeId": "collation-fb-cacao-amandes"
+          "recipeId": "collation-fb-fruits-rouges"
         },
         {
           "slot": "diner",
@@ -95,39 +83,6 @@
         {
           "slot": "collation",
           "recipeId": "shaker-whey-eau"
-        },
-        {
-          "slot": "extra",
-          "foodId": "kiwi",
-          "grams": 150
-        }
-      ]
-    },
-    {
-      "label": "Jeudi",
-      "meals": [
-        {
-          "slot": "petit-dej",
-          "recipeId": "petit-dej-shaker-skyr"
-        },
-        {
-          "slot": "dejeuner",
-          "recipeId": "dejeuner-salade-lentilles",
-          "portions": 1
-        },
-        {
-          "slot": "collation",
-          "recipeId": "collation-fb-fruits-rouges"
-        },
-        {
-          "slot": "diner",
-          "recipeId": "diner-colin-tomates-courgettes-pdt",
-          "portions": 1
-        },
-        {
-          "slot": "extra",
-          "foodId": "kiwi",
-          "grams": 150
         },
         {
           "slot": "extra",
@@ -137,7 +92,7 @@
       ]
     },
     {
-      "label": "Vendredi",
+      "label": "Jeudi",
       "meals": [
         {
           "slot": "petit-dej",
@@ -145,7 +100,7 @@
         },
         {
           "slot": "dejeuner",
-          "recipeId": "gamelle-poulet-tikka",
+          "recipeId": "dejeuner-salade-lentilles",
           "portions": 1
         },
         {
@@ -154,7 +109,7 @@
         },
         {
           "slot": "diner",
-          "recipeId": "diner-dinde-brocoli-pdt",
+          "recipeId": "gamelle-poulet-tikka",
           "portions": 1
         },
         {
@@ -169,7 +124,7 @@
       ]
     },
     {
-      "label": "Samedi",
+      "label": "Vendredi",
       "meals": [
         {
           "slot": "petit-dej",
@@ -177,12 +132,12 @@
         },
         {
           "slot": "dejeuner",
-          "recipeId": "dejeuner-salade-composee-allegee",
+          "recipeId": "diner-colin-tomates-courgettes-pdt",
           "portions": 1
         },
         {
           "slot": "collation",
-          "recipeId": "collation-fb-fruits-rouges"
+          "recipeId": "shaker-whey-eau"
         },
         {
           "slot": "diner",
@@ -195,11 +150,38 @@
       ]
     },
     {
-      "label": "Dimanche",
+      "label": "Samedi",
       "meals": [
         {
           "slot": "petit-dej",
           "recipeId": "petit-dej-oeufs-pain"
+        },
+        {
+          "slot": "dejeuner",
+          "recipeId": "diner-dinde-brocoli-pdt",
+          "portions": 1
+        },
+        {
+          "slot": "collation",
+          "recipeId": "collation-fb-cacao-amandes"
+        },
+        {
+          "slot": "diner",
+          "recipeId": "diner-saumon-pdt-salade",
+          "portions": 1
+        },
+        {
+          "slot": "collation",
+          "recipeId": "shaker-whey-eau"
+        }
+      ]
+    },
+    {
+      "label": "Dimanche",
+      "meals": [
+        {
+          "slot": "petit-dej",
+          "recipeId": "petit-dej-shaker-skyr"
         },
         {
           "slot": "dejeuner",
@@ -208,21 +190,16 @@
         },
         {
           "slot": "collation",
-          "recipeId": "collation-fb-cacao-amandes"
+          "recipeId": "collation-fb-fruits-rouges"
+        },
+        {
+          "slot": "diner",
+          "recipeId": "diner-steak-pdt-tomates-salade",
+          "portions": 1
         },
         {
           "slot": "collation",
           "recipeId": "shaker-whey-eau"
-        },
-        {
-          "slot": "diner",
-          "recipeId": "gamelle-poulet-tikka",
-          "portions": 1
-        },
-        {
-          "slot": "extra",
-          "foodId": "banane",
-          "grams": 120
         }
       ]
     }
