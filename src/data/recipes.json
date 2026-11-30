@@ -3200,16 +3200,16 @@
     },
     {
       "id": "gamelle-chili-boeuf-haricots-rouges",
-      "label": "Gamelle chili de bœuf, haricots rouges et riz",
+      "label": "Chili con carne",
       "slot": [
         "dejeuner",
         "diner"
       ],
       "servings": 3,
-      "prepMin": 15,
-      "cookMin": 65,
+      "prepMin": 40,
+      "cookMin": 55,
       "batchFriendly": true,
-      "cookedYieldG": 2306,
+      "cookedYieldG": 2325,
       "ingredients": [
         {
           "foodId": "steak-hache-5-cru",
@@ -3237,7 +3237,7 @@
         },
         {
           "foodId": "riz-basmati-cru",
-          "grams": 150
+          "grams": 120
         },
         {
           "foodId": "huile-olive",
@@ -3245,16 +3245,15 @@
         }
       ],
       "steps": [
-        "Oignon et poivron en dés d'1 cm, carotte râpée. Râpée, elle fond dans la sauce et l'épaissit au lieu de rester un corps étranger.",
-        "Rincer les haricots rouges à l'eau claire : le jus de conserve est amidonné et rend le chili pâteux.",
-        "Saisir le haché en deux fournées à feu vif, en le défaisant à la cuillère. Ce qui compte est la surface du fond, pas le volume de la cocotte : une couche trop épaisse cuit à la vapeur.",
-        "Faire suer oignon, poivron et carotte 10 minutes dans la même cocotte, en grattant les sucs.",
-        "Épices à sec pendant 1 minute avant tout liquide : cumin, paprika, origan, piment, ail, laurier, et une cuillère de cacao dégraissé non sucré.",
-        "Les arômes des épices sont gras-solubles : chauffés dans l'huile ils se libèrent, versés dans la sauce ils restent poudreux.",
-        "Ajouter les tomates concassées, le haché et un peu d'eau, puis laisser réduire à découvert jusqu'à ce que la sauce nappe la cuillère.",
-        "Les haricots rouges seulement dans les 10 dernières minutes : ajoutés au départ, ils finissent en purée.",
-        "Riz cuit à part, une minute de moins que d'habitude : il continuera à boire la sauce pendant trois jours au frigo.",
-        "Mélanger le riz au chili et répartir en gamelles d'environ 769 g."
+        "Rincer les haricots rouges sous l'eau froide : le jus de conserve est salé, amer et épaissit la sauce désagréablement.",
+        "Tailler les carottes en dés de 5 mm pour qu'elles fondent dans la sauce, les poivrons en dés d'un centimètre, émincer les oignons.",
+        "Saisir la viande hachée en trois fournées dans la moitié de l'huile, fond très chaud, en la défaisant à la cuillère. Entassée, elle rend son eau et devient grise et granuleuse.",
+        "Faire suer les oignons 5 minutes, les carottes 6 minutes, les poivrons 4 minutes dans le reste de l'huile.",
+        "Baisser le feu et torréfier cumin, paprika fumé, origan, piment, ail et cacao 30 à 40 secondes directement dans la graisse avant tout liquide : ces épices sont liposolubles et restent plates si on les jette dans la tomate.",
+        "Remettre la viande et son jus, ajouter la tomate concassée et le laurier, couvrir et mijoter 35 minutes à feu doux sans ébullition.",
+        "Ajouter les haricots rouges dans les 10 dernières minutes seulement, sinon ils se défont en purée.",
+        "Cuire le riz séparément : un riz qui mijote dans le chili absorbe toute la sauce et les gamelles sont sèches dès le lendemain.",
+        "Laisser tiédir 30 minutes à découvert avant de fermer les boîtes, et remuer la cocotte avant de répartir car la viande et les haricots tombent au fond."
       ]
     },
     {
@@ -4377,6 +4376,140 @@
         "Saisir le steak dans une poele brulante, l'huile frottee sur la viande et non versee dans la poele, 2 a 3 minutes par face. Saler apres cuisson seulement.",
         "Laisser reposer la viande 4 minutes sous une feuille d'aluminium avant de la couper.",
         "Servir avec les tomates en quartiers et la salade assaisonnees d'un filet de vinaigre."
+      ]
+    },
+    {
+      "id": "gamelle-tajine-poulet-pois-chiches",
+      "label": "Tajine de poulet aux pois chiches et semoule",
+      "slot": [
+        "diner"
+      ],
+      "servings": 3,
+      "prepMin": 30,
+      "cookMin": 40,
+      "batchFriendly": true,
+      "cookedYieldG": 1996,
+      "ingredients": [
+        {
+          "foodId": "poulet-blanc-cru",
+          "grams": 600
+        },
+        {
+          "foodId": "pois-chiches-cuits",
+          "grams": 250
+        },
+        {
+          "foodId": "couscous-semoule-crue",
+          "grams": 150
+        },
+        {
+          "foodId": "carotte",
+          "grams": 250
+        },
+        {
+          "foodId": "courgette",
+          "grams": 250
+        },
+        {
+          "foodId": "oignon",
+          "grams": 150
+        },
+        {
+          "foodId": "tomate-concassee",
+          "grams": 300
+        },
+        {
+          "foodId": "huile-olive",
+          "grams": 21
+        }
+      ],
+      "steps": [
+        "Couper le poulet en cubes de 3 cm, tailler les carottes en rondelles épaisses, la courgette en dés d'un centimètre, émincer l'oignon.",
+        "Rincer et égoutter les pois chiches pour retirer le jus de conserve.",
+        "Saisir le poulet en deux fournées dans la moitié de l'huile jusqu'à coloration, puis réserver avec son jus.",
+        "Faire suer l'oignon 5 minutes dans le reste de l'huile, ajouter ras el hanout, cumin, coriandre, gingembre, cannelle et curcuma et les torréfier 30 secondes avant d'ajouter le moindre liquide.",
+        "Ajouter les carottes 8 minutes, puis la courgette 4 minutes, puis la tomate concassée.",
+        "Remettre le poulet, couvrir et laisser mijoter 20 minutes à feu doux. Les pois chiches dans les 5 dernières minutes seulement.",
+        "Préparer la semoule à part : eau bouillante salée à hauteur, couvrir 5 minutes, égrener à la fourchette. Peser l'eau à la balance plutôt qu'à l'œil pour un résultat constant.",
+        "Laisser tiédir 25 minutes à découvert avant de fermer. Semoule et tajine conditionnés séparément."
+      ]
+    },
+    {
+      "id": "diner-omelette-5-oeufs-champignons",
+      "label": "Omelette aux champignons, salade et tomates",
+      "slot": [
+        "diner"
+      ],
+      "servings": 1,
+      "prepMin": 15,
+      "cookMin": 15,
+      "batchFriendly": false,
+      "ingredients": [
+        {
+          "foodId": "oeuf-entier",
+          "grams": 250
+        },
+        {
+          "foodId": "champignons",
+          "grams": 200
+        },
+        {
+          "foodId": "salade-verte",
+          "grams": 150
+        },
+        {
+          "foodId": "tomate",
+          "grams": 200
+        },
+        {
+          "foodId": "huile-olive",
+          "grams": 10
+        }
+      ],
+      "steps": [
+        "Essuyer les champignons au torchon sans les laver, les couper en lamelles épaisses.",
+        "Saler les tomates en quartiers et les laisser dégorger : en hiver elles sont aqueuses, le sel concentre ce qui reste de goût. Jeter le jus rendu avant de servir.",
+        "Faire sauter les champignons à feu vif en une couche, sans sel au départ, 8 minutes. Les égoutter s'ils ont rendu du jus, sinon l'omelette sera aqueuse.",
+        "Battre les œufs à la fourchette une vingtaine de coups seulement : trop battus ils incorporent de l'air et donnent une texture caoutchouteuse.",
+        "Verser sur les champignons à feu moyen-doux dans une poêle de 26 cm minimum, et ramener les bords vers le centre les deux premières minutes.",
+        "Arrêter quand le dessus est encore légèrement baveux, l'omelette finit de cuire dans l'assiette."
+      ]
+    },
+    {
+      "id": "diner-saumon-brocoli-pdt",
+      "label": "Saumon, brocoli, pommes de terre",
+      "slot": [
+        "diner"
+      ],
+      "servings": 1,
+      "prepMin": 20,
+      "cookMin": 25,
+      "batchFriendly": false,
+      "ingredients": [
+        {
+          "foodId": "saumon-cru",
+          "grams": 220
+        },
+        {
+          "foodId": "brocoli",
+          "grams": 250
+        },
+        {
+          "foodId": "pomme-de-terre-crue",
+          "grams": 250
+        },
+        {
+          "foodId": "huile-olive",
+          "grams": 12
+        }
+      ],
+      "steps": [
+        "Essuyer le saumon au papier absorbant côté peau : humide il colle à la poêle et ne dore pas.",
+        "Pommes de terre en dés de 2 cm, départ eau froide salée, 15 à 18 minutes.",
+        "Si le brocoli est surgelé, le plonger encore gelé dans une grande quantité d'eau bouillante et compter 4 à 5 minutes seulement : il a été blanchi avant congélation et le temps du frais en ferait de la purée.",
+        "Ne jamais couvrir la casserole du brocoli : les composés soufrés restent prisonniers et le vert vire au kaki.",
+        "Cuire le saumon côté peau 4 à 5 minutes sans y toucher, en appuyant 10 secondes à la spatule pour qu'il ne se cambre pas, puis 2 minutes côté chair.",
+        "Arrêter quand le centre est encore légèrement translucide : uniformément opaque, il est déjà sec."
       ]
     }
   ]

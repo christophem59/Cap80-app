@@ -292,12 +292,24 @@ for (const r of bundle.recipes ?? []) {
   const at = `recipes[${r?.id ?? '?'}]`
   if (!r.id || !r.label) err(`${at} : id et label requis.`)
   // Tolérance de forme : slot accepté en chaîne unique, normalisé en tableau.
+  //
+  // La normalisation est ÉCRITE DANS r.slot, et pas seulement dans une variable locale.
+  // Sans ça, le bundle passait la validation puis partait tel quel dans recipes.json, où
+  // `Recipe.slot` est contractuellement un tableau : `RecipeView` fait `recipe.slot?.[0]`,
+  // qui sur la chaîne « dejeuner » renvoie « d ». L'écran tentait alors d'écrire un repas
+  // dans un créneau « d » et plantait sur `SLOT_LABELS['d'].toLowerCase()`.
+  //
   // 'extra' n'existe pas au niveau recette (il sert à POSER le repas dans la semaine) :
   // on le retire avec un avertissement plutôt que de refuser tout le bundle.
-  let slots = typeof r.slot === 'string' ? [r.slot] : r.slot
+  if (typeof r.slot === 'string') {
+    warn(`${at} : slot donné en chaîne « ${r.slot} » — normalisé en tableau ["${r.slot}"], comme l'exige le format.`)
+    r.slot = [r.slot]
+  }
+  let slots = r.slot
   if (Array.isArray(slots) && slots.includes('extra')) {
     warn(`${at} : slot « extra » retiré — au niveau recette, un dessert se déclare « collation » et se place en « extra » dans la semaine.`)
     slots = slots.filter((s) => s !== 'extra')
+    r.slot = slots
   }
   if (!Array.isArray(slots) || slots.length === 0 || slots.some((s) => !RECIPE_SLOTS.includes(s)))
     err(`${at} : slot invalide (${JSON.stringify(r.slot)}) — attendu parmi ${RECIPE_SLOTS.join('|')}.`)
