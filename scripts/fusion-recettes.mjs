@@ -17,10 +17,23 @@
 // Usage :
 //   node scripts/fusion-recettes.mjs <mapping.json>              → simulation (rien n'est écrit)
 //   node scripts/fusion-recettes.mjs <mapping.json> --appliquer  → écrit recipes.json et week.default.json
+//   … --supprimer <liste.json>                                   → suppression sèche en plus des fusions
+//   … --journal <dossier/meals>                                  → contrôle des références réelles
+//   … --supprimer-malgre-historique                              → passe outre le refus (voir plus bas)
 //
 // mapping.json : { "ancien-id": "id-canonique", ... }
+// liste.json   : [ "id-a-supprimer", ... ]
+//
+// SUPPRESSION ET HISTORIQUE — une recette peut n'avoir JAMAIS été planifiée et avoir
+// pourtant été mangée : « J'ai mangé ça » depuis l'onglet Recettes écrit un
+// `fromRecipeId` sans que la recette figure dans aucune semaine. Le compteur de services
+// (tiré de week.default.json) ne le voit pas ; le journal du dépôt privé, si.
+// Le script refuse donc de supprimer une recette référencée par le journal, sauf
+// --supprimer-malgre-historique. Passer outre est peu risqué — un MealItem porte TOUJOURS
+// son propre libellé et ses macros figées, seul le pointeur devient pendant, et rien ne
+// le relit — mais ça doit rester un geste conscient.
 
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
@@ -37,6 +50,10 @@ if (!mappingPath) {
 }
 
 const mapping = JSON.parse(readFileSync(mappingPath, 'utf8'))
+const suppPath = (() => { const i = process.argv.indexOf('--supprimer'); return i >= 0 ? process.argv[i + 1] : null })()
+const journalDir = (() => { const i = process.argv.indexOf('--journal'); return i >= 0 ? process.argv[i + 1] : null })()
+const forcer = process.argv.includes('--supprimer-malgre-historique')
+const aSupprimer = suppPath ? JSON.parse(readFileSync(suppPath, 'utf8')) : []
 const doc = JSON.parse(readFileSync(RECIPES, 'utf8'))
 const week = JSON.parse(readFileSync(WEEK, 'utf8'))
 const byId = new Map(doc.recipes.map((r) => [r.id, r]))
@@ -60,6 +77,36 @@ const utiliseesCetteSemaine = new Set(
 for (const ancien of Object.keys(mapping)) {
   if (utiliseesCetteSemaine.has(ancien))
     avertissements.push(`${ancien} est au menu de la semaine en cours — la référence sera réécrite vers ${mapping[ancien]}.`)
+}
+
+// ---- Suppressions sèches ----
+for (const id of aSupprimer) {
+  if (!byId.has(id)) erreurs.push(`suppression ${id} : inconnue du catalogue.`)
+  if (mapping[id]) erreurs.push(`${id} : à la fois fusionnée et supprimée — choisis.`)
+  if (Object.values(mapping).includes(id)) erreurs.push(`${id} : supprimée alors qu'elle sert de canonique à une fusion.`)
+  if (utiliseesCetteSemaine.has(id)) erreurs.push(`${id} : au menu de la semaine en cours, suppression refusée.`)
+}
+// Références réelles du journal : invisibles du compteur de services.
+let refsJournal = new Map()
+if (journalDir) {
+  for (const f of readdirSync(journalDir).filter((x) => x.endsWith('.json'))) {
+    for (const r of JSON.parse(readFileSync(join(journalDir, f), 'utf8')).records ?? []) {
+      if (r.deletedAt || !r.fromRecipeId) continue
+      refsJournal.set(r.fromRecipeId, (refsJournal.get(r.fromRecipeId) ?? 0) + 1)
+    }
+  }
+  for (const id of aSupprimer) {
+    const n = refsJournal.get(id) ?? 0
+    if (!n) continue
+    const msg = `${id} : ${n} repas du journal y font référence (jamais planifiée, mais mangée).`
+    if (forcer) avertissements.push(`${msg} Supprimée quand même (--supprimer-malgre-historique).`)
+    else erreurs.push(`${msg} → --supprimer-malgre-historique pour passer outre.`)
+  }
+} else if (aSupprimer.length) {
+  avertissements.push(
+    'suppressions demandées SANS --journal : impossible de vérifier si ces recettes ont été mangées. ' +
+      'Le compteur de services ne voit que les semaines planifiées.',
+  )
 }
 
 // Écart nutritionnel entre fusionnées : au-delà, ce ne sont pas des variantes.
@@ -94,7 +141,8 @@ if (erreurs.length) {
 }
 
 // ---- Résultat ----
-const restantes = doc.recipes.filter((r) => !mapping[r.id])
+const supprSet = new Set(aSupprimer)
+const restantes = doc.recipes.filter((r) => !mapping[r.id] && !supprSet.has(r.id))
 const nouveauxAlias = { ...aliasExistants }
 for (const [ancien, canon] of Object.entries(mapping)) nouveauxAlias[ancien] = canon
 // Un alias qui pointait vers une recette elle-même fusionnée suit la chaîne.
@@ -110,7 +158,7 @@ for (const d of week.days ?? []) {
   }
 }
 
-console.log(`\nFusion : ${Object.keys(mapping).length} entrées → ${restantes.length} recettes restantes (sur ${doc.recipes.length}).`)
+console.log(`\nFusion : ${Object.keys(mapping).length} fusionnées, ${aSupprimer.length} supprimées → ${restantes.length} recettes restantes (sur ${doc.recipes.length}).`)
 console.log(`Alias enregistrés : ${Object.keys(nouveauxAlias).length}`)
 console.log(`Références réécrites dans la semaine en cours : ${refsReecrites}`)
 if (avertissements.length) {
