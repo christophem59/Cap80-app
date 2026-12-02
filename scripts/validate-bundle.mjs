@@ -219,7 +219,39 @@ const readData = (f) => JSON.parse(readFileSync(join(DATA, f), 'utf8'))
 const foodsFile = readData('foods.json')
 const baseFoods = foodsFile.foods
 const baseRecipes = readData('recipes.json').recipes
-const basePlan = readData('plan.default.json')
+/* Le plan de référence — et c'est tout le sujet.
+
+   `plan.default.json` est la GRAINE d'une installation neuve, pas le programme de
+   l'utilisateur. Le vrai plan vit dans `profile.json` du dépôt privé, et il diverge dès
+   le premier recalibrage : depuis le 18/09/2026, la phase 2 y vaut 2350 kcal pendant
+   que la graine porte toujours 2150. Comparer un bundle à la graine, c'était donc
+   l'accuser d'un écart qui n'existait pas.
+
+   On lit le profil réel quand on l'a (--profile <chemin>, ou CAP80_PROFILE), la graine
+   sinon — et on DIT toujours lequel a servi. Un contrôle dont on ignore la référence
+   ne vaut rien. */
+const profileArg = (() => {
+  const i = process.argv.indexOf('--profile')
+  return i >= 0 ? process.argv[i + 1] : process.env.CAP80_PROFILE
+})()
+let basePlan
+let planSource
+if (profileArg) {
+  try {
+    const env = JSON.parse(readFileSync(profileArg, 'utf8'))
+    const prof = env.profile ?? env
+    if (!prof?.plan?.phases) throw new Error('pas de plan.phases')
+    basePlan = prof.plan
+    planSource = `profil réel (${profileArg})`
+  } catch (e) {
+    err(`--profile « ${profileArg} » illisible : ${e.message}`)
+    basePlan = readData('plan.default.json')
+    planSource = 'plan par défaut (profil illisible)'
+  }
+} else {
+  basePlan = readData('plan.default.json')
+  planSource = 'plan par défaut du dépôt public — PAS le programme réel'
+}
 
 normaliserBundle(bundle)
 
@@ -534,14 +566,25 @@ if (bundle.target) {
       ['targetCarbsG', 'carbsG', phase.carbsG, 'g de glucides'],
       ['targetFiberMinG', 'fiberMinG', phase.fiberMinG, 'g de fibres'],
     ]
+    /* Sens de lecture : sur les CIBLES, c'est le programme qui décide et le plan de
+       l'app qui doit suivre. Un écart ne dit donc pas « le bundle est faux » mais
+       « le plan n'a pas encore reçu la dernière décision ». Le message le formule
+       ainsi, pour qu'on recale le plan au lieu de corriger le bundle. */
+    const ecarts = []
     for (const [champBundle, champPhase, valeurPhase, unite] of CIBLES) {
       const v = t[champBundle]
       if (isNum(v) && isNum(valeurPhase) && v !== valeurPhase)
-        warn(`target.${champBundle} ${v} ≠ plan ${valeurPhase} (${champPhase}) pour « ${phase.label} » — ${unite}.`)
+        ecarts.push(`${champPhase} ${valeurPhase} → ${v} ${unite}`)
     }
     const butPas = basePlan.stepGoals?.[phase.id]
     if (isNum(t.stepGoal) && isNum(butPas) && t.stepGoal !== butPas)
-      warn(`target.stepGoal ${t.stepGoal} ≠ plan ${butPas} pour « ${phase.label} ».`)
+      ecarts.push(`pas ${butPas} → ${t.stepGoal}`)
+    if (ecarts.length)
+      warn(
+        `« ${phase.label} » : le plan n'a pas suivi la dernière décision de programme — ` +
+          `à recaler ${ecarts.join(', ')}.\n` +
+          `    → Le bundle n'est pas en cause : ce sont les cibles de l'app qu'il faut mettre à jour.`,
+      )
   }
   // Les moyennes réelles doivent rester proches de la cible annoncée.
   if (isNum(t.targetKcal) && dayComputed.length) {
@@ -566,6 +609,7 @@ function report() {
   if (bundle.target) {
     const t = bundle.target
     console.log(`Cible déclarée : S${t.calendarWeek ?? '?'} · ${t.phaseId ?? '?'} · ${t.targetKcal ?? '?'} kcal · P${t.targetProteinG ?? '?'}`)
+    console.log(`Plan comparé   : ${planSource}`)
   }
 
   if (warnings.length) {

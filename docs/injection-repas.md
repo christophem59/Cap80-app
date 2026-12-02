@@ -38,6 +38,33 @@ Le validateur la compare **avant** tout contrôle de totaux : si les deux bases 
 répond « bundle calculé sur une base d'aliments antérieure, régénère-le » — et **pas** un
 faux écart calorique impossible à diagnostiquer.
 
+### Contre QUEL plan le validateur compare — à lire avant d'interpréter un écart
+
+`plan.default.json` est la **graine** d'une installation neuve, pas le programme réel.
+Le vrai plan vit dans `profile.json` du dépôt privé, et les deux divergent dès le premier
+recalibrage : depuis le 18/09/2026, la phase 2 vaut 2 350 kcal dans le profil et toujours
+2 150 dans la graine. Comparer un bundle à la graine revenait donc à lui reprocher un
+écart qui n'existait pas.
+
+```bash
+node scripts/validate-bundle.mjs bundle.json --profile /chemin/profile.json
+```
+
+ou via `CAP80_PROFILE`. Sans l'option, le validateur retombe sur la graine — et **le dit**,
+dans une ligne « Plan comparé » du rapport. Un contrôle dont on ignore la référence ne
+vaut rien.
+
+### Sens de lecture d'un écart de cible
+
+Sur les **cibles** (kcal, macros, pas, facteur d'activité), **c'est le programme qui
+décide et le plan de l'app qui doit suivre**. Un écart ne dit pas « le bundle est faux »
+mais « le plan n'a pas encore reçu la dernière décision » : on recale le plan, on ne
+corrige pas le bundle.
+
+Sur la **structure** en revanche (ids d'aliments et de recettes, format, empreinte de la
+base, historique, données réelles), c'est l'app qui fait foi et le bundle qui doit
+s'aligner.
+
 ### `target` — la semaine visée (signalé, non bloquant)
 
 ```jsonc
