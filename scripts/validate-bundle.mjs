@@ -248,9 +248,28 @@ if (profileArg) {
     basePlan = readData('plan.default.json')
     planSource = 'plan par défaut (profil illisible)'
   }
-} else {
+} else if (process.argv.includes('--sans-profil')) {
   basePlan = readData('plan.default.json')
-  planSource = 'plan par défaut du dépôt public — PAS le programme réel'
+  planSource = 'plan par défaut (--sans-profil) — PAS le programme réel'
+  warn(
+    'validé SANS le profil réel : les cibles sont comparées à la graine du dépôt public, ' +
+      "qui n'a pas suivi les recalibrages. À réserver aux tests.",
+  )
+} else {
+  /* Refus volontaire. Un avertissement qu'on peut ignorer reproduit le problème le jour
+     où l'option est oubliée : c'est exactement ce qui a coûté deux allers-retours en
+     décembre 2026, quand la graine a servi de référence sans que personne ne le voie.
+     Même logique que les champs inconnus — ce qui est ignoré en silence finit par
+     coûter des semaines. */
+  basePlan = readData('plan.default.json')
+  planSource = 'AUCUN — validation refusée'
+  err(
+    'validation refusée : aucun profil fourni.\n' +
+      '    → Un bundle de production se compare au programme RÉEL, pas à la graine du\n' +
+      "      dépôt public, qui n'a pas suivi les recalibrages.\n" +
+      '    → node scripts/validate-bundle.mjs <bundle> --profile <chemin/profile.json>\n' +
+      '      (ou CAP80_PROFILE=<chemin>) ; --sans-profil pour un test, en connaissance de cause.',
+  )
 }
 
 normaliserBundle(bundle)

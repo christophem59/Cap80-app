@@ -50,9 +50,13 @@ recalibrage : depuis le 18/09/2026, la phase 2 vaut 2 350 kcal dans le profil et
 node scripts/validate-bundle.mjs bundle.json --profile /chemin/profile.json
 ```
 
-ou via `CAP80_PROFILE`. Sans l'option, le validateur retombe sur la graine — et **le dit**,
-dans une ligne « Plan comparé » du rapport. Un contrôle dont on ignore la référence ne
-vaut rien.
+ou via `CAP80_PROFILE`. **Le profil est OBLIGATOIRE** : sans lui, la validation est
+refusée. Un avertissement qu'on peut ignorer reproduit le problème le jour où l'option
+est oubliée — et c'est exactement ce qui a coûté deux allers-retours en décembre 2026.
+
+`--sans-profil` force la comparaison à la graine pour un test, en l'annonçant. Le rapport
+porte dans tous les cas une ligne « Plan comparé » : un contrôle dont on ignore la
+référence ne vaut rien.
 
 ### Sens de lecture d'un écart de cible
 
