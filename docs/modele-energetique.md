@@ -67,6 +67,39 @@ Sur dérive, l'app **propose** un recalage. Elle ne recopie pas le facteur obser
 parcourt **80 % de l'écart**, arrondi à 0,05. Trois semaines restent trois semaines, et on
 réévalue à chaque nouvelle moyenne.
 
+## La remontée conditionnelle (§6.9 bis)
+
+Le §6.9 recale le facteur quand la dépense observée s'écarte. Reste le cas inverse :
+le remonter quand l'activité **reprend**. Le piège serait de le faire par anticipation —
+« je vais reprendre les séances, donc je remonte » — ce qui ramènerait l'erreur de
+septembre, dans l'autre sens.
+
+**Règle : le facteur suit l'activité mesurée, il ne l'anticipe jamais.** La remontée est
+décidée d'avance et ne devient applicable que lorsque les pas et les séances enregistrés
+la justifient.
+
+Les conditions vivent dans `Profile.pendingFactorRaise`, **pas dans le code** : c'est une
+décision de programme, elle changera, et une constante se périmerait comme les 1,40 d'août.
+
+```jsonc
+"pendingFactorRaise": {
+  "to": 1.45, "weeks": 3, "minDailySteps": 6000, "minWorkouts": 3,
+  "reason": "…", "decidedOn": "2026-12-02"
+}
+```
+
+Trois refus de conclure, qui font l'essentiel de la valeur :
+- la **semaine en cours** ne compte pas, même excellente — elle n'est pas finie ;
+- une semaine à moins de **5 jours de pas saisis** ne prouve rien : trois bonnes journées
+  sur sept ne font pas une semaine active ;
+- une semaine ratée **remet le compteur à zéro**, elle ne l'entame pas.
+
+Une séance non terminée ne compte pas : elle ne dépense pas ce qu'elle promettait.
+
+L'écran Énergie affiche la série en cours, ce qui manque sur la dernière semaine close,
+et **propose** l'application — qui reste un geste de l'utilisateur, daté et motivé comme
+tous les recalages. La règle est effacée une fois appliquée.
+
 ## La projection ralentit toute seule
 
 À apport constant, la perte décroît mécaniquement : le poids baisse → le BMR baisse → le

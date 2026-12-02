@@ -151,6 +151,33 @@ export async function setActivityFactor(
   })
 }
 
+/**
+ * §6.9 bis — Applique la remontée du facteur décidée d'avance, une fois l'activité
+ * constatée. Consigne la raison de la décision ET les conditions qui l'ont déclenchée,
+ * puis efface la règle : elle a servi, la laisser reproposerait la même remontée.
+ */
+export async function applyPendingFactorRaise(date: LocalDate): Promise<Profile> {
+  const regle = profile.pendingFactorRaise
+  if (!regle) return profile
+  return saveProfile((p) => {
+    const change: ActivityFactorChange = {
+      date,
+      from: p.activityFactor,
+      to: regle.to,
+      reason:
+        `${regle.reason} — conditions tenues : ${regle.weeks} semaines consécutives à ` +
+        `${regle.minDailySteps} pas/jour et ${regle.minWorkouts} séances. ` +
+        `Remontée décidée le ${regle.decidedOn}.`,
+    }
+    const { pendingFactorRaise: _efface, ...reste } = p
+    return {
+      ...reste,
+      activityFactor: regle.to,
+      activityFactorHistory: [...(p.activityFactorHistory ?? []), change],
+    }
+  })
+}
+
 /** Déficit quotidien visé (§6.9). L'apport cible en découle, il n'est jamais saisi. */
 export async function setTargetDeficit(kcal: number): Promise<Profile> {
   return saveProfile((p) => ({ ...p, targetDeficitKcal: kcal }))

@@ -37,6 +37,9 @@ export interface Profile {
   /** Trajectoire du modèle : chaque recalage du facteur, daté et motivé, pour qu'on
    *  puisse la relire dans six mois. */
   activityFactorHistory?: ActivityFactorChange[]
+  /** Remontée du facteur décidée d'avance, applicable seulement quand l'activité
+   *  mesurée la justifie (§6.9 bis). Effacée une fois appliquée. */
+  pendingFactorRaise?: PendingFactorRaise
   /** Corrections manuelles des observations hebdomadaires (§6.9) : un forfait
    *  restaurant surestimé, une semaine mal saisie. Prime sur ce que l'app calcule. */
   weekOverrides?: WeekOverride[]
@@ -59,6 +62,27 @@ export interface ActivityFactorChange {
   /** Facteur observé qui a motivé le recalage, quand il était calculable. */
   observedFactor?: number
   reason: string
+}
+
+/**
+ * Remontée conditionnelle du facteur d'activité (§6.9 bis).
+ *
+ * Les conditions vivent ICI, dans le profil, et pas dans le code : c'est une décision de
+ * programme, elle changera, et une constante se périmerait comme les 1,40 d'août 2026.
+ * L'app mesure et PROPOSE ; elle n'applique jamais d'elle-même.
+ */
+export interface PendingFactorRaise {
+  /** Facteur visé une fois les conditions tenues. */
+  to: number
+  /** Semaines consécutives complètes à tenir. */
+  weeks: number
+  /** Moyenne quotidienne de pas à atteindre, chaque semaine. */
+  minDailySteps: number
+  /** Séances tenues à atteindre, chaque semaine. */
+  minWorkouts: number
+  /** Pourquoi cette remontée a été décidée. Reprise dans l'historique à l'application. */
+  reason: string
+  decidedOn: LocalDate
 }
 
 /** Observation hebdomadaire saisie à la main (§6.9). Chaque champ absent laisse la

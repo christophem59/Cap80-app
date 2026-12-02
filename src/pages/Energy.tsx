@@ -1,7 +1,16 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { BmrProfile } from '../domain/types'
-import { useProfile, setActivityFactor, setTargetDeficit, setWeekOverride } from '../repo/profile'
+import {
+  useProfile,
+  setActivityFactor,
+  setTargetDeficit,
+  setWeekOverride,
+  applyPendingFactorRaise,
+} from '../repo/profile'
+import { useSteps } from '../repo/steps'
+import { useWorkouts } from '../repo/workouts'
+import { buildActivityWeeks, evaluateFactorRaise } from '../domain/activity'
 import { useWeights } from '../repo/weights'
 import { useMealsInRange } from '../repo/meals'
 import { saveProfile } from '../repo/profile'
@@ -85,6 +94,8 @@ export function Energy() {
   const navigate = useNavigate()
   const profile = useProfile()
   const weights = useWeights()
+  const steps = useSteps()
+  const workouts = useWorkouts()
   const today = todayLocal()
 
   // Fenêtre de repas assez large pour couvrir tout le programme écoulé, plafonnée à un
@@ -132,6 +143,14 @@ export function Energy() {
 
   const week = calendarWeek(profile.startDate, today)
   const phase = phaseForCalendarWeek(profile.plan, week)
+
+  // §6.9 bis — remontée conditionnelle : on mesure, on propose, on n'applique pas.
+  const remontee = useMemo(() => {
+    const regle = profile.pendingFactorRaise
+    if (!regle) return null
+    const semaines = buildActivityWeeks(steps, workouts, profile.startDate, today)
+    return { regle, etat: evaluateFactorRaise(semaines, regle) }
+  }, [profile.pendingFactorRaise, steps, workouts, profile.startDate, today])
   const proposals = useMemo(
     () =>
       phase
@@ -174,6 +193,8 @@ export function Energy() {
           ))}
         </ul>
       )}
+
+      {remontee && <RaiseCard regle={remontee.regle} etat={remontee.etat} today={today} />}
 
       <ModelCard
         profile={profile}
@@ -352,6 +373,71 @@ function ModelCard({
         <button type="button" className={`${btn} mt-3`} onClick={() => setEditing(true)}>
           Changer le facteur à la main
         </button>
+      )}
+    </Card>
+  )
+}
+
+// ---- La remontée conditionnelle du facteur ----
+
+function RaiseCard({
+  regle,
+  etat,
+  today,
+}: {
+  regle: NonNullable<ReturnType<typeof useProfile>['pendingFactorRaise']>
+  etat: ReturnType<typeof evaluateFactorRaise>
+  today: string
+}) {
+  const [msg, setMsg] = useState<string | null>(null)
+  return (
+    <Card
+      title="Remontée du facteur"
+      subtitle={`Décidée le ${regle.decidedOn} : ${fr2(regle.to)} après ${regle.weeks} semaines consécutives à ${regle.minDailySteps} pas/jour et ${regle.minWorkouts} séances tenues.`}
+    >
+      <Line
+        label="Semaines consécutives tenues"
+        value={`${etat.streak} / ${etat.required}`}
+        strong
+      />
+      {etat.blocage && (
+        <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
+          La dernière semaine close ne compte pas : {etat.blocage}.
+        </p>
+      )}
+
+      {etat.examinees.length > 0 && (
+        <ul className="mt-3 space-y-1 text-xs">
+          {etat.examinees.map((e) => (
+            <li key={e.week} className="flex items-baseline gap-2">
+              <span style={{ color: e.ok ? 'var(--ok)' : 'var(--text-muted)' }}>{e.ok ? '✓' : '—'}</span>
+              <span className="text-[var(--text-muted)]">S{e.week}</span>
+              <span className="flex-1">{e.raison}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {etat.met ? (
+        msg ? (
+          <p className="mt-3 text-xs" style={{ color: 'var(--ok)' }}>
+            {msg}
+          </p>
+        ) : (
+          <button
+            type="button"
+            onClick={() => void applyPendingFactorRaise(today).then(() => setMsg(`Facteur porté à ${fr2(regle.to)}.`))}
+            className="mt-3 w-full rounded-xl py-3 text-sm font-semibold text-white"
+            style={{ background: 'var(--accent)' }}
+          >
+            Appliquer : facteur à {fr2(regle.to)}
+          </button>
+        )
+      ) : (
+        <p className="mt-3 text-[10px] leading-relaxed text-[var(--text-muted)]">
+          Le facteur suit l’activité mesurée, il ne l’anticipe jamais. Rien ne sera appliqué tant
+          que les {regle.weeks} semaines ne sont pas tenues — et même alors, c’est toi qui valides.
+        </p>
       )}
     </Card>
   )
