@@ -192,8 +192,20 @@ export interface MealLog extends SyncedRecord {
   items: MealItem[]
   /** Renseigné quand le repas vient d'une recette du catalogue, pour la traçabilité. */
   fromRecipeId?: string
+  /** Catégorie de repas extérieur, reprise du planning. Portée ici ET dans
+   *  `PlannedMeal` : c'est la seule façon de comparer le forfait prévu au réel
+   *  constaté, par catégorie, et donc d'affiner les forfaits avec le temps. */
+  estimatedType?: EstimatedMealType
   note?: string
 }
+
+/** Catégorie d'un repas pris à l'extérieur, pour mesurer l'écart forfait/réel. */
+export type EstimatedMealType =
+  | 'sur-le-pouce'
+  | 'dejeuner-resto'
+  | 'resto-soir'
+  | 'apero-dinatoire'
+  | 'repas-amis'
 
 export interface MealItem {
   /** Référence au catalogue d'aliments (§8.3), ou saisie libre. */
@@ -338,8 +350,12 @@ export interface PlannedMeal {
   portions?: number
   foodId?: string
   grams?: number
-  /** Repas non décomposé (restaurant) : macros estimées, figées telles quelles. */
-  estimated?: { kcal: number; proteinG: number }
+  /** Repas non décomposé (restaurant) : macros estimées, figées telles quelles.
+   *  `fiberG` était utilisé dans les bundles depuis des semaines sans figurer au type :
+   *  il passait par tolérance et serait tombé à la première passe de typage. */
+  estimated?: { kcal: number; proteinG: number; fiberG?: number }
+  /** Catégorie du repas extérieur (cf. `EstimatedMealType`). */
+  estimatedType?: EstimatedMealType
   /** 'HH:MM' — ordre d'affichage et repères (ex. shaker pré-restaurant). */
   time?: string
   note?: string

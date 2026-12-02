@@ -108,6 +108,10 @@ export function PropositionsTab({ onOpenRecipe }: { onOpenRecipe: (id: string) =
       }
     }
     if (m.estimated) {
+      /* Les fibres déclarées étaient JETÉES ici (fiberG: 0) alors que la vue semaine
+         les comptait : un jour de restaurant affichait 12 g de fibres dans le planning
+         et 0 une fois porté au journal. Lipides et glucides restent à 0 — un forfait
+         ne les déclare pas, et inventer une valeur serait pire que l'absence. */
       return {
         label: m.note?.trim() || 'Repas estimé',
         grams: null,
@@ -115,7 +119,7 @@ export function PropositionsTab({ onOpenRecipe }: { onOpenRecipe: (id: string) =
         proteinG: r1(m.estimated.proteinG),
         fatG: 0,
         carbsG: 0,
-        fiberG: 0,
+        fiberG: r1(m.estimated.fiberG ?? 0),
       }
     }
     return null
@@ -124,14 +128,14 @@ export function PropositionsTab({ onOpenRecipe }: { onOpenRecipe: (id: string) =
   async function logMeal(m: PlannedMeal, key: string) {
     const item = toItem(m)
     if (!item) return
-    await addMealItem(todayLocal(), m.slot, item, m.recipeId)
+    await addMealItem(todayLocal(), m.slot, item, m.recipeId, m.estimatedType)
     flash(key)
   }
 
   async function logDay(day: PlannedDay) {
     for (const m of sortMeals(day.meals)) {
       const item = toItem(m)
-      if (item) await addMealItem(todayLocal(), m.slot, item, m.recipeId)
+      if (item) await addMealItem(todayLocal(), m.slot, item, m.recipeId, m.estimatedType)
     }
     flash(`day-${day.label}`)
   }

@@ -223,6 +223,62 @@ const basePlan = readData('plan.default.json')
 
 normaliserBundle(bundle)
 
+/* ---- 0 bis. Champs inconnus : signalés, jamais silencieux ----
+
+   Un champ hors contrat ne fait RIEN. Il passe la validation, puis l'étape
+   d'application ne recopie que `foods`, `recipes` et `week` : tout le reste est perdu
+   sans un mot. Le silence est pire qu'un refus, parce qu'il laisse croire que
+   l'information est passée — un bundle portant `batches`, `estimatedType` ou
+   `bmrKcal` ressortait « VALIDÉ », et rien n'en arrivait dans l'app.
+
+   On avertit donc, sans bloquer : un champ en trop n'invalide pas les totaux, et
+   refuser tout un bundle pour une clé inconnue serait disproportionné. */
+const CONTRAT = {
+  racine: ['foodsVersion', 'meta', 'target', 'foods', 'recipes', 'week', 'expectedTotals'],
+  target: ['calendarWeek', 'phaseId', 'targetKcal', 'targetProteinG', 'targetFatG',
+           'targetCarbsG', 'targetFiberMinG', 'referenceWeightKg', 'stepGoal'],
+  food: ['id', 'label', 'category', 'state', 'per100g', 'cookedFactor', 'servings', 'barcode'],
+  per100g: ['kcal', 'proteinG', 'fatG', 'carbsG', 'fiberG'],
+  serving: ['label', 'grams'],
+  recipe: ['id', 'label', 'slot', 'servings', 'prepMin', 'cookMin', 'batchFriendly',
+           'cookedYieldG', 'ingredients', 'steps', 'tags'],
+  ingredient: ['foodId', 'grams'],
+  week: ['days', 'note'],
+  day: ['label', 'meals', 'slots', 'isRestaurantDay'],
+  meal: ['slot', 'recipeId', 'portions', 'foodId', 'grams', 'estimated', 'estimatedType', 'time', 'note'],
+  estimated: ['kcal', 'proteinG', 'fiberG'],
+  expectedTotals: ['perDay', 'weekAvgKcal', 'weekAvgProteinG', 'weekAvgFiberG',
+                   'toleranceKcal', 'toleranceProteinG', 'toleranceFiberG'],
+  perDay: ['label', 'kcal', 'proteinG', 'fatG', 'carbsG', 'fiberG'],
+}
+function inconnus(obj, connus, ou) {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return
+  const sup = Object.keys(obj).filter((k) => !connus.includes(k))
+  if (sup.length)
+    warn(`${ou} : champ(s) hors contrat, IGNORÉ(S) à l'application — ${sup.map((k) => `« ${k} »`).join(', ')}.`)
+}
+inconnus(bundle, CONTRAT.racine, 'racine du bundle')
+inconnus(bundle.target, CONTRAT.target, 'target')
+for (const f of bundle.foods ?? []) {
+  inconnus(f, CONTRAT.food, `foods[${f?.id ?? '?'}]`)
+  inconnus(f?.per100g, CONTRAT.per100g, `foods[${f?.id ?? '?'}].per100g`)
+  for (const sv of f?.servings ?? []) inconnus(sv, CONTRAT.serving, `foods[${f?.id ?? '?'}].servings[]`)
+}
+for (const r of bundle.recipes ?? []) {
+  inconnus(r, CONTRAT.recipe, `recipes[${r?.id ?? '?'}]`)
+  for (const i of r?.ingredients ?? []) inconnus(i, CONTRAT.ingredient, `recipes[${r?.id ?? '?'}].ingredients[]`)
+}
+inconnus(bundle.week, CONTRAT.week, 'week')
+for (const d of bundle.week?.days ?? []) {
+  inconnus(d, CONTRAT.day, `week.${d?.label ?? '?'}`)
+  for (const m of d?.meals ?? []) {
+    inconnus(m, CONTRAT.meal, `week.${d?.label ?? '?'}.meals[${m?.slot ?? '?'}]`)
+    inconnus(m?.estimated, CONTRAT.estimated, `week.${d?.label ?? '?'}.meals[${m?.slot ?? '?'}].estimated`)
+  }
+}
+inconnus(bundle.expectedTotals, CONTRAT.expectedTotals, 'expectedTotals')
+for (const d of bundle.expectedTotals?.perDay ?? []) inconnus(d, CONTRAT.perDay, `expectedTotals.perDay[${d?.label ?? '?'}]`)
+
 // ---- 0. Empreinte de la base d'aliments (AVANT tout contrôle de totaux) ----
 // Un bundle calculé sur une base antérieure produirait des écarts caloriques
 // indiagnosticables : on tranche ici, avec le bon message.
@@ -465,10 +521,27 @@ if (bundle.target) {
         )
       }
     }
-    if (isNum(t.targetKcal) && isNum(phase.targetKcal) && t.targetKcal !== phase.targetKcal)
-      warn(`target.targetKcal ${t.targetKcal} ≠ plan ${phase.targetKcal} pour « ${phase.label} ».`)
-    if (isNum(t.targetProteinG) && isNum(phase.proteinG) && t.targetProteinG !== phase.proteinG)
-      warn(`target.targetProteinG ${t.targetProteinG} ≠ plan ${phase.proteinG} pour « ${phase.label} ».`)
+    /* Le bundle DÉCLARE ce qu'il croit, l'app VÉRIFIE contre ce qu'elle sait.
+       Aucune de ces valeurs n'est importée : elles vivent déjà dans le profil, et le
+       §6.9 pose qu'elles ne s'y écrivent jamais à la main. Les comparer est le seul
+       usage honnête du bloc `target` — c'est ce qui attrape un bundle calculé sur une
+       phase périmée, comme les six semaines qui ont visé « p1 » après le passage en
+       phase 2. */
+    const CIBLES = [
+      ['targetKcal', 'targetKcal', phase.targetKcal, 'kcal'],
+      ['targetProteinG', 'proteinG', phase.proteinG, 'g de protéines'],
+      ['targetFatG', 'fatG', phase.fatG, 'g de lipides'],
+      ['targetCarbsG', 'carbsG', phase.carbsG, 'g de glucides'],
+      ['targetFiberMinG', 'fiberMinG', phase.fiberMinG, 'g de fibres'],
+    ]
+    for (const [champBundle, champPhase, valeurPhase, unite] of CIBLES) {
+      const v = t[champBundle]
+      if (isNum(v) && isNum(valeurPhase) && v !== valeurPhase)
+        warn(`target.${champBundle} ${v} ≠ plan ${valeurPhase} (${champPhase}) pour « ${phase.label} » — ${unite}.`)
+    }
+    const butPas = basePlan.stepGoals?.[phase.id]
+    if (isNum(t.stepGoal) && isNum(butPas) && t.stepGoal !== butPas)
+      warn(`target.stepGoal ${t.stepGoal} ≠ plan ${butPas} pour « ${phase.label} ».`)
   }
   // Les moyennes réelles doivent rester proches de la cible annoncée.
   if (isNum(t.targetKcal) && dayComputed.length) {

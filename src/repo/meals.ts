@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { MealLog, MealItem, MealSlot, LocalDate } from '../domain/types'
+import type { MealLog, MealItem, MealSlot, LocalDate, EstimatedMealType } from '../domain/types'
 import { nowIso, addDays } from '../domain/dates'
 import { getRecordsByFile } from '../db/db'
 import { onRecordsChanged } from '../db/events'
@@ -37,7 +37,7 @@ async function saveSlot(
   date: LocalDate,
   slot: MealSlot,
   items: MealItem[],
-  extra?: { fromRecipeId?: string; note?: string },
+  extra?: { fromRecipeId?: string; note?: string; estimatedType?: EstimatedMealType },
 ): Promise<void> {
   const existing = await slotLog(date, slot)
   const log: MealLog = {
@@ -47,6 +47,7 @@ async function saveSlot(
     slot,
     items,
     ...(extra?.fromRecipeId ? { fromRecipeId: extra.fromRecipeId } : {}),
+    ...(extra?.estimatedType ? { estimatedType: extra.estimatedType } : {}),
     ...(extra?.note ? { note: extra.note } : {}),
     updatedAt: nowIso(),
   }
@@ -61,9 +62,10 @@ export async function addMealItem(
   slot: MealSlot,
   item: MealItem,
   fromRecipeId?: string,
+  estimatedType?: EstimatedMealType,
 ): Promise<void> {
   const existing = await slotLog(date, slot)
-  await saveSlot(date, slot, [...(existing?.items ?? []), item], { fromRecipeId })
+  await saveSlot(date, slot, [...(existing?.items ?? []), item], { fromRecipeId, estimatedType })
 }
 
 /** Remplace tous les items d'un créneau (duplication d'un repas, suppression d'item). */

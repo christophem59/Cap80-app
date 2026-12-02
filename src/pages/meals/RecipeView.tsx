@@ -79,6 +79,29 @@ export function RecipeView({ recipeId, onBack }: { recipeId: string; onBack: () 
         </p>
       )}
 
+      {/* Rendement après cuisson.
+
+          `cookedYieldG` était renseigné sur 22 recettes depuis des semaines — pesé en
+          cuisine, écrit dans le bundle, contrôlé par le validateur — et AUCUN écran ne
+          l'affichait. C'est pourtant le seul chiffre qui permette de servir une portion
+          juste : sans lui, on divise une cocotte à l'œil. */}
+      {recipe.cookedYieldG != null && (
+        <p className="rounded-lg bg-[var(--surface-2)] px-3 py-2 text-xs text-[var(--text-muted)]">
+          Rendement pesé : <strong className="tabular-nums">{recipe.cookedYieldG} g</strong> cuits
+          pour {recipe.servings} portion{recipe.servings > 1 ? 's' : ''}, soit{' '}
+          <strong className="tabular-nums">
+            {Math.round(recipe.cookedYieldG / recipe.servings)} g
+          </strong>{' '}
+          par portion
+          {servings !== recipe.servings && (
+            <> — <strong className="tabular-nums">
+              {Math.round((recipe.cookedYieldG / recipe.servings) * servings)} g
+            </strong> pour {servings}</>
+          )}
+          .
+        </p>
+      )}
+
       {/* Portions. */}
       <div className="flex items-center gap-3">
         <span className="text-sm text-[var(--text-muted)]">Portions</span>
