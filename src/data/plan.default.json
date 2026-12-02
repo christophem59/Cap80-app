@@ -58,7 +58,7 @@
       "fiberMinG": 30,
       "targetWeightAtEndKg": 86,
       "workoutsPerWeek": 2,
-      "notes": "Rythme de croisière. Objectif de pas relevé à 10 000."
+      "notes": "Rythme de croisière."
     },
     {
       "id": "break2",
@@ -108,12 +108,12 @@
     }
   ],
   "stepGoals": {
-    "p0": 8000,
-    "p1": 8000,
-    "break1": 8000,
-    "p2": 10000,
-    "break2": 10000,
-    "p3": 10000,
-    "p4": 10000
+    "p0": 6000,
+    "p1": 6000,
+    "break1": 6000,
+    "p2": 6000,
+    "break2": 6000,
+    "p3": 6000,
+    "p4": 6000
   }
 }
