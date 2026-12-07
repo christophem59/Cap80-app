@@ -1,5 +1,4 @@
 {
-  "note": "Semaine S15 — réinjectée depuis le bundle corrigé du 2026-12-02 (estimatedType posé sur le forfait). Remplacement complet : le planning précédent n'est pas fusionné, il est écrasé.",
   "days": [
     {
       "label": "Lundi",
@@ -10,7 +9,7 @@
         },
         {
           "slot": "dejeuner",
-          "recipeId": "gamelle-chili-boeuf-haricots-rouges",
+          "recipeId": "gamelle-boeuf-carottes",
           "portions": 1
         },
         {
@@ -19,7 +18,7 @@
         },
         {
           "slot": "diner",
-          "recipeId": "diner-colin-tomates-courgettes-pdt",
+          "recipeId": "diner-colin-haricots-verts-pdt",
           "portions": 1
         },
         {
@@ -28,8 +27,13 @@
         },
         {
           "slot": "extra",
-          "foodId": "pomme",
-          "grams": 150
+          "foodId": "pain-complet",
+          "grams": 60
+        },
+        {
+          "slot": "extra",
+          "foodId": "beurre-cacahuete",
+          "grams": 20
         },
         {
           "slot": "extra",
@@ -43,20 +47,20 @@
       "meals": [
         {
           "slot": "petit-dej",
-          "recipeId": "petit-dej-shaker-skyr"
+          "recipeId": "petit-dej-skyr-cacahuete"
         },
         {
           "slot": "dejeuner",
-          "estimated": {
-            "kcal": 1100,
-            "proteinG": 45,
-            "fiberG": 8
-          },
-          "estimatedType": "dejeuner-resto"
+          "recipeId": "gamelle-boeuf-carottes",
+          "portions": 1
+        },
+        {
+          "slot": "collation",
+          "recipeId": "collation-fb-poire-noix"
         },
         {
           "slot": "diner",
-          "recipeId": "diner-omelette-5-oeufs-champignons",
+          "recipeId": "diner-dinde-courgettes-poivrons-pdt",
           "portions": 1
         },
         {
@@ -65,8 +69,8 @@
         },
         {
           "slot": "extra",
-          "foodId": "kiwi",
-          "grams": 150
+          "foodId": "pain-complet",
+          "grams": 60
         }
       ]
     },
@@ -79,7 +83,7 @@
         },
         {
           "slot": "dejeuner",
-          "recipeId": "gamelle-chili-boeuf-haricots-rouges",
+          "recipeId": "gamelle-boeuf-carottes",
           "portions": 1
         },
         {
@@ -88,7 +92,7 @@
         },
         {
           "slot": "diner",
-          "recipeId": "gamelle-tajine-poulet-pois-chiches",
+          "recipeId": "gamelle-porc-champignons-semoule",
           "portions": 1
         },
         {
@@ -97,8 +101,8 @@
         },
         {
           "slot": "extra",
-          "foodId": "kiwi",
-          "grams": 150
+          "foodId": "pain-complet",
+          "grams": 60
         }
       ]
     },
@@ -107,31 +111,25 @@
       "meals": [
         {
           "slot": "petit-dej",
-          "recipeId": "petit-dej-shaker-skyr"
+          "recipeId": "petit-dej-skyr-cacahuete"
         },
         {
           "slot": "dejeuner",
-          "recipeId": "gamelle-chili-boeuf-haricots-rouges",
+          "recipeId": "gamelle-porc-champignons-semoule",
           "portions": 1
         },
         {
           "slot": "collation",
-          "recipeId": "collation-fb-fruits-rouges"
+          "recipeId": "collation-fb-poire-noix"
         },
         {
           "slot": "diner",
-          "recipeId": "diner-steak-pdt-haricots-verts",
+          "recipeId": "diner-colin-tomates-courgettes-pdt",
           "portions": 1
         },
         {
-          "slot": "extra",
-          "foodId": "pomme",
-          "grams": 150
-        },
-        {
-          "slot": "extra",
-          "foodId": "banane",
-          "grams": 120
+          "slot": "collation",
+          "recipeId": "shaker-whey-eau"
         }
       ]
     },
@@ -144,7 +142,7 @@
         },
         {
           "slot": "dejeuner",
-          "recipeId": "gamelle-tajine-poulet-pois-chiches",
+          "recipeId": "gamelle-porc-champignons-semoule",
           "portions": 1
         },
         {
@@ -153,7 +151,7 @@
         },
         {
           "slot": "diner",
-          "recipeId": "diner-saumon-brocoli-pdt",
+          "recipeId": "diner-saumon-courgettes-pdt",
           "portions": 1
         },
         {
@@ -167,35 +165,28 @@
       "meals": [
         {
           "slot": "petit-dej",
-          "recipeId": "petit-dej-shaker-skyr"
+          "recipeId": "petit-dej-skyr-cacahuete"
         },
         {
           "slot": "dejeuner",
-          "recipeId": "dejeuner-salade-composee-jambon",
-          "portions": 1
-        },
-        {
-          "slot": "collation",
-          "recipeId": "collation-fb-fruits-rouges"
-        },
-        {
-          "slot": "diner",
-          "recipeId": "diner-dinde-brocoli-pdt",
-          "portions": 1
+          "estimated": {
+            "kcal": 1100,
+            "proteinG": 30,
+            "fatG": 55,
+            "carbsG": 120,
+            "fiberG": 6
+          },
+          "estimatedType": "friterie",
+          "note": "Baraque à frites"
         },
         {
           "slot": "collation",
           "recipeId": "shaker-whey-eau"
         },
         {
-          "slot": "extra",
-          "foodId": "pomme",
-          "grams": 150
-        },
-        {
-          "slot": "extra",
-          "foodId": "banane",
-          "grams": 120
+          "slot": "diner",
+          "recipeId": "diner-omelette-soupe-legumes",
+          "portions": 1
         }
       ]
     },
@@ -208,7 +199,7 @@
         },
         {
           "slot": "dejeuner",
-          "recipeId": "dejeuner-gnocchi-champignons-jambon",
+          "recipeId": "diner-saumon-brocoli-pdt",
           "portions": 1
         },
         {
@@ -217,17 +208,12 @@
         },
         {
           "slot": "diner",
-          "recipeId": "gamelle-tajine-poulet-pois-chiches",
+          "recipeId": "dejeuner-salade-lentilles",
           "portions": 1
         },
         {
           "slot": "collation",
           "recipeId": "shaker-whey-eau"
-        },
-        {
-          "slot": "extra",
-          "foodId": "kiwi",
-          "grams": 150
         }
       ]
     }

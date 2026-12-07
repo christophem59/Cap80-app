@@ -2377,39 +2377,36 @@
     },
     {
       "id": "gamelle-boeuf-carottes",
-      "label": "Boeuf aux carottes et pommes de terre",
+      "label": "Bœuf aux carottes et pommes de terre",
       "slot": [
-        "dejeuner"
+        "dejeuner",
+        "diner"
       ],
-      "servings": 3,
-      "prepMin": 30,
-      "cookMin": 150,
+      "servings": 4,
+      "prepMin": 45,
+      "cookMin": 170,
       "batchFriendly": true,
-      "cookedYieldG": 1950,
+      "cookedYieldG": 2706,
       "ingredients": [
         {
           "foodId": "paleron-boeuf-cru",
-          "grams": 750
+          "grams": 800
         },
         {
           "foodId": "carotte",
-          "grams": 450
-        },
-        {
-          "foodId": "pomme-de-terre-crue",
-          "grams": 400
+          "grams": 625
         },
         {
           "foodId": "oignon",
-          "grams": 200
+          "grams": 211
         },
         {
-          "foodId": "tomate-concassee",
-          "grams": 300
+          "foodId": "pomme-de-terre-crue",
+          "grams": 600
         },
         {
-          "foodId": "vin-rouge",
-          "grams": 100
+          "foodId": "concentre-tomate",
+          "grams": 30
         },
         {
           "foodId": "huile-olive",
@@ -2417,15 +2414,13 @@
         }
       ],
       "steps": [
-        "Couper le paleron en cubes de 4 cm et les essuyer au papier absorbant : une viande humide ne colore pas, elle bout.",
-        "Tailler les carottes en troncons de 3 cm, pas en des : elles vont cuire deux heures et disparaitraient dans la sauce.",
-        "Emincer les oignons. Couper les pommes de terre en gros morceaux et les reserver dans l'eau froide pour qu'elles ne noircissent pas.",
-        "Saisir la viande en quatre fournees dans l'huile, fond tres chaud, sans saler avant : le sel tire l'eau en surface. Saler chaque fournee une fois coloree et reserver avec le jus.",
-        "Faire suer les oignons 5 minutes dans les sucs, verser le vin et gratter le fond a la spatule pour decoller la caramelisation. Laisser reduire 3 minutes.",
-        "Remettre la viande et son jus, ajouter les carottes, la tomate concassee, l'ail, le thym, le laurier et deux clous de girofle. Completer a hauteur si necessaire.",
-        "Mijoter deux heures a couvercle entrouvert sans jamais laisser bouillir : le collagene se transforme en gelatine vers 85-90 degres, une ebullition contracte les fibres et donne une viande seche et filandreuse.",
-        "Ajouter les pommes de terre dans les 30 dernieres minutes seulement, sinon elles se delitent.",
-        "Laisser tiedir 30 minutes a decouvert avant de fermer les boites. Remuer avant de repartir : la viande tombe au fond, la sauce reste au-dessus."
+        "Viande en cubes de 4 cm, essuyee face par face : une surface humide fait de la vapeur, pas de croute.",
+        "Saisir en trois fournees, sans que les cubes se touchent et sans sel.",
+        "Jamais d'ebullition : le collagene devient gelatine vers 85-90 degres ; a gros bouillons la viande devient seche ET filandreuse.",
+        "Carottes en troncons de 3 cm a mi-cuisson, pommes de terre en cubes de 4 cm pour les 30 dernieres minutes seulement.",
+        "Peser le liquide verse : sans cela le rendement n'est pas interpretable.",
+        "Refroidir 25 a 30 minutes a decouvert avant de fermer. Remuer avant de repartir.",
+        "Diviser le poids pese par 0,985 avant de calculer les portions : la pellicule qui reste dans le plat represente 1,5%."
       ]
     },
     {
@@ -2963,6 +2958,154 @@
         "Ne jamais couvrir la casserole du brocoli : les composés soufrés restent prisonniers et le vert vire au kaki.",
         "Cuire le saumon côté peau 4 à 5 minutes sans y toucher, en appuyant 10 secondes à la spatule pour qu'il ne se cambre pas, puis 2 minutes côté chair.",
         "Arrêter quand le centre est encore légèrement translucide : uniformément opaque, il est déjà sec."
+      ]
+    },
+    {
+      "id": "petit-dej-skyr-cacahuete",
+      "label": "Bol skyr, whey, flocons et beurre de cacahuète",
+      "slot": [
+        "petit-dej"
+      ],
+      "servings": 1,
+      "prepMin": 5,
+      "cookMin": 0,
+      "batchFriendly": false,
+      "ingredients": [
+        {
+          "foodId": "skyr-0",
+          "grams": 300
+        },
+        {
+          "foodId": "whey",
+          "grams": 30
+        },
+        {
+          "foodId": "flocons-avoine",
+          "grams": 40
+        },
+        {
+          "foodId": "beurre-cacahuete",
+          "grams": 20
+        }
+      ],
+      "steps": [
+        "Melanger la whey au skyr AVANT d'ajouter les flocons : dans un melange deja epaissi elle forme des grumeaux impossibles a defaire.",
+        "Beurre de cacahuete en dernier, en filet sur le dessus."
+      ]
+    },
+    {
+      "id": "collation-fb-poire-noix",
+      "label": "Fromage blanc, poire et cerneaux de noix",
+      "slot": [
+        "collation"
+      ],
+      "servings": 1,
+      "prepMin": 4,
+      "cookMin": 0,
+      "batchFriendly": false,
+      "ingredients": [
+        {
+          "foodId": "fromage-blanc-0",
+          "grams": 250
+        },
+        {
+          "foodId": "poire",
+          "grams": 150
+        },
+        {
+          "foodId": "noix",
+          "grams": 8
+        }
+      ],
+      "steps": [
+        "Poire coupee en des de 2 cm, avec la peau : elle porte l'essentiel des fibres.",
+        "Concasser les noix grossierement a la main plutot qu'au couteau."
+      ]
+    },
+    {
+      "id": "diner-saumon-courgettes-pdt",
+      "label": "Saumon, courgettes poêlées, pommes de terre",
+      "slot": [
+        "diner"
+      ],
+      "servings": 1,
+      "prepMin": 20,
+      "cookMin": 25,
+      "batchFriendly": false,
+      "ingredients": [
+        {
+          "foodId": "saumon-cru",
+          "grams": 220
+        },
+        {
+          "foodId": "courgette",
+          "grams": 350
+        },
+        {
+          "foodId": "pomme-de-terre-crue",
+          "grams": 250
+        },
+        {
+          "foodId": "huile-olive",
+          "grams": 12
+        }
+      ],
+      "steps": [
+        "Pommes de terre en cubes de 2 cm, depart eau froide salee, 15 a 18 minutes.",
+        "Courgettes en des d'1 cm avec la peau. Poele tres chaude, en une seule couche, 6 minutes sans sel : salees tot elles rendent leur eau et bouillent.",
+        "Essuyer le saumon cote peau au papier absorbant : humide, il colle et ne dore pas.",
+        "Saumon cote peau 4 a 5 minutes sans y toucher, en appuyant 10 secondes a la spatule pour qu'il ne se cambre pas, puis 2 minutes cote chair.",
+        "Un seul retournement : la chair en feuillets se casse. Arreter quand le centre est encore legerement translucide."
+      ]
+    },
+    {
+      "id": "diner-omelette-soupe-legumes",
+      "label": "Omelette, soupe de légumes maison, salade",
+      "slot": [
+        "diner"
+      ],
+      "servings": 1,
+      "prepMin": 20,
+      "cookMin": 30,
+      "batchFriendly": false,
+      "ingredients": [
+        {
+          "foodId": "oeuf-entier",
+          "grams": 165
+        },
+        {
+          "foodId": "huile-olive",
+          "grams": 8
+        },
+        {
+          "foodId": "poireau",
+          "grams": 150
+        },
+        {
+          "foodId": "carotte",
+          "grams": 100
+        },
+        {
+          "foodId": "navet",
+          "grams": 100
+        },
+        {
+          "foodId": "pomme-de-terre-crue",
+          "grams": 100
+        },
+        {
+          "foodId": "salade-verte",
+          "grams": 80
+        },
+        {
+          "foodId": "pain-complet",
+          "grams": 40
+        }
+      ],
+      "steps": [
+        "Soupe : poireau fendu en croix et rince sous l'eau courante, carotte en rondelles de 1 cm, navet et pomme de terre en des de 2 cm. Couvrir d'eau a hauteur, 25 minutes, mixer.",
+        "Omelette : battre une vingtaine de coups seulement. Trop battue, elle retombe et devient caoutchouteuse.",
+        "Feu moyen, et arreter quand le centre est encore baveux : la chaleur residuelle finit la cuisson dans l'assiette."
       ]
     }
   ],
