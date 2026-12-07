@@ -230,6 +230,7 @@ export type EstimatedMealType =
   | 'resto-soir'
   | 'apero-dinatoire'
   | 'repas-amis'
+  | 'friterie'
 
 export interface MealItem {
   /** Référence au catalogue d'aliments (§8.3), ou saisie libre. */
@@ -375,9 +376,10 @@ export interface PlannedMeal {
   foodId?: string
   grams?: number
   /** Repas non décomposé (restaurant) : macros estimées, figées telles quelles.
-   *  `fiberG` était utilisé dans les bundles depuis des semaines sans figurer au type :
-   *  il passait par tolérance et serait tombé à la première passe de typage. */
-  estimated?: { kcal: number; proteinG: number; fiberG?: number }
+   *  `fiberG`, `fatG` et `carbsG` sont FACULTATIFS mais comptés quand ils sont là.
+   *  Les ignorer faisait enregistrer 0 g de lipides pour un repas à 1 100 kcal — le même
+   *  défaut que celui des fibres, corrigé en v1.17.0, sur deux macros de plus. */
+  estimated?: { kcal: number; proteinG: number; fiberG?: number; fatG?: number; carbsG?: number }
   /** Catégorie du repas extérieur (cf. `EstimatedMealType`). */
   estimatedType?: EstimatedMealType
   /** 'HH:MM' — ordre d'affichage et repères (ex. shaker pré-restaurant). */

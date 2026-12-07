@@ -29,6 +29,10 @@ const CATEGORIES = ['legumes', 'fruits', 'proteines', 'laitiers', 'feculents', '
 const STATES = ['cru', 'cuit', 'tel-quel']
 const RECIPE_SLOTS = ['petit-dej', 'dejeuner', 'collation', 'diner']
 const MEAL_SLOTS = [...RECIPE_SLOTS, 'extra']
+/* Catégories de repas extérieur. Fermé à dessein : `MealLog.estimatedType` est une union
+   TypeScript, donc une valeur hors liste serait un mensonge au typage — enregistrée sans
+   erreur, puis invisible de tout regroupement par catégorie. */
+const ESTIMATED_TYPES = ['sur-le-pouce', 'dejeuner-resto', 'resto-soir', 'apero-dinatoire', 'repas-amis', 'friterie']
 const DAYS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']
 
 const errors = []
@@ -297,7 +301,7 @@ const CONTRAT = {
   week: ['days', 'note'],
   day: ['label', 'meals', 'slots', 'isRestaurantDay'],
   meal: ['slot', 'recipeId', 'portions', 'foodId', 'grams', 'estimated', 'estimatedType', 'time', 'note'],
-  estimated: ['kcal', 'proteinG', 'fiberG'],
+  estimated: ['kcal', 'proteinG', 'fiberG', 'fatG', 'carbsG'],
   expectedTotals: ['perDay', 'weekAvgKcal', 'weekAvgProteinG', 'weekAvgFiberG',
                    'toleranceKcal', 'toleranceProteinG', 'toleranceFiberG'],
   perDay: ['label', 'kcal', 'proteinG', 'fatG', 'carbsG', 'fiberG'],
@@ -510,6 +514,12 @@ if (bundle.week) {
     const details = []
     for (const m of meals) {
       if (m.slot && !MEAL_SLOTS.includes(m.slot)) err(`week ${d.label} : slot invalide « ${m.slot} ».`)
+      if (m.estimatedType && !ESTIMATED_TYPES.includes(m.estimatedType))
+        err(
+          `week ${d.label} : estimatedType « ${m.estimatedType} » hors liste — attendu parmi ` +
+            `${ESTIMATED_TYPES.join(' | ')}. Une valeur inconnue serait enregistrée puis invisible ` +
+            `de tout regroupement par catégorie.`,
+        )
       const mm = mealMacros(m, d.label)
       kcal += mm.kcal; prot += mm.proteinG; fib += mm.fiberG
       details.push({ desc: m.recipeId ?? m.foodId ?? (m.estimated ? 'estimé' : '?'), kcal: mm.kcal, prot: mm.proteinG })

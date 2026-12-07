@@ -15,8 +15,8 @@ function toItem(m: PlannedMeal) {
     grams: null,
     kcal: Math.round(m.estimated.kcal),
     proteinG: Math.round(m.estimated.proteinG * 10) / 10,
-    fatG: 0,
-    carbsG: 0,
+    fatG: Math.round((m.estimated.fatG ?? 0) * 10) / 10,
+    carbsG: Math.round((m.estimated.carbsG ?? 0) * 10) / 10,
     fiberG: Math.round((m.estimated.fiberG ?? 0) * 10) / 10,
   }
 }
@@ -33,7 +33,19 @@ describe('repas estimé → journal', () => {
     expect(toItem(resto)!.fiberG).toBe(12)
   })
 
-  it('laisse lipides et glucides à zéro : un forfait ne les déclare pas', () => {
+  it('compte les lipides et glucides DÉCLARÉS — ils étaient jetés', () => {
+    const friterie: PlannedMeal = {
+      slot: 'dejeuner',
+      estimated: { kcal: 1100, proteinG: 30, fatG: 55, carbsG: 120, fiberG: 6 },
+      estimatedType: 'friterie',
+    }
+    const it_ = toItem(friterie)!
+    expect(it_.fatG).toBe(55)
+    expect(it_.carbsG).toBe(120)
+    expect(it_.fiberG).toBe(6)
+  })
+
+  it('une macro NON déclarée vaut zéro : c’est une absence, pas une mesure', () => {
     const it_ = toItem(resto)!
     expect(it_.fatG).toBe(0)
     expect(it_.carbsG).toBe(0)

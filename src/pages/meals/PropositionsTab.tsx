@@ -108,17 +108,19 @@ export function PropositionsTab({ onOpenRecipe }: { onOpenRecipe: (id: string) =
       }
     }
     if (m.estimated) {
-      /* Les fibres déclarées étaient JETÉES ici (fiberG: 0) alors que la vue semaine
-         les comptait : un jour de restaurant affichait 12 g de fibres dans le planning
-         et 0 une fois porté au journal. Lipides et glucides restent à 0 — un forfait
-         ne les déclare pas, et inventer une valeur serait pire que l'absence. */
+      /* Toute macro DÉCLARÉE est comptée ; seule l'absente vaut zéro.
+         Les fibres étaient jetées ici (corrigé en v1.17.0), les lipides et glucides
+         l'étaient encore : un forfait de 1 100 kcal s'enregistrait avec 0 g de lipides,
+         et le total lipidique du jour s'en trouvait faussé sans que rien ne le signale.
+         On n'invente rien pour autant — un forfait qui ne déclare pas ses lipides
+         continue de compter 0, et c'est une absence, pas une mesure. */
       return {
         label: m.note?.trim() || 'Repas estimé',
         grams: null,
         kcal: Math.round(m.estimated.kcal),
         proteinG: r1(m.estimated.proteinG),
-        fatG: 0,
-        carbsG: 0,
+        fatG: r1(m.estimated.fatG ?? 0),
+        carbsG: r1(m.estimated.carbsG ?? 0),
         fiberG: r1(m.estimated.fiberG ?? 0),
       }
     }
