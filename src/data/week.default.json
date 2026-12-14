@@ -9,7 +9,7 @@
         },
         {
           "slot": "dejeuner",
-          "recipeId": "gamelle-boeuf-carottes",
+          "recipeId": "gamelle-chili-boeuf-haricots-rouges",
           "portions": 1
         },
         {
@@ -19,6 +19,139 @@
         {
           "slot": "diner",
           "recipeId": "diner-colin-haricots-verts-pdt",
+          "portions": 1
+        },
+        {
+          "slot": "collation",
+          "recipeId": "shaker-whey-eau"
+        },
+        {
+          "slot": "extra",
+          "foodId": "banane",
+          "grams": 120
+        }
+      ]
+    },
+    {
+      "label": "Mardi",
+      "meals": [
+        {
+          "slot": "petit-dej",
+          "recipeId": "petit-dej-skyr-cacahuete"
+        },
+        {
+          "slot": "dejeuner",
+          "recipeId": "gamelle-chili-boeuf-haricots-rouges",
+          "portions": 1
+        },
+        {
+          "slot": "collation",
+          "recipeId": "collation-fb-poire-noix"
+        },
+        {
+          "slot": "diner",
+          "recipeId": "diner-steak-pdt-haricots-verts",
+          "portions": 1
+        },
+        {
+          "slot": "collation",
+          "recipeId": "shaker-whey-eau"
+        }
+      ]
+    },
+    {
+      "label": "Mercredi",
+      "meals": [
+        {
+          "slot": "petit-dej",
+          "recipeId": "petit-dej-oeufs-pain"
+        },
+        {
+          "slot": "dejeuner",
+          "recipeId": "gamelle-chili-boeuf-haricots-rouges",
+          "portions": 1
+        },
+        {
+          "slot": "collation",
+          "recipeId": "collation-fb-cacao-amandes"
+        },
+        {
+          "slot": "diner",
+          "recipeId": "gamelle-poulet-tikka",
+          "portions": 1
+        },
+        {
+          "slot": "collation",
+          "recipeId": "shaker-whey-eau"
+        },
+        {
+          "slot": "extra",
+          "foodId": "kiwi",
+          "grams": 100
+        },
+        {
+          "slot": "extra",
+          "foodId": "kiwi",
+          "grams": 100
+        }
+      ]
+    },
+    {
+      "label": "Jeudi",
+      "meals": [
+        {
+          "slot": "petit-dej",
+          "recipeId": "petit-dej-skyr-cacahuete"
+        },
+        {
+          "slot": "dejeuner",
+          "recipeId": "gamelle-poulet-tikka",
+          "portions": 1
+        },
+        {
+          "slot": "collation",
+          "recipeId": "collation-fb-poire-noix"
+        },
+        {
+          "slot": "diner",
+          "recipeId": "diner-colin-tomates-courgettes-pdt",
+          "portions": 1
+        },
+        {
+          "slot": "collation",
+          "recipeId": "shaker-whey-eau"
+        },
+        {
+          "slot": "extra",
+          "foodId": "poire",
+          "grams": 150
+        },
+        {
+          "slot": "extra",
+          "foodId": "pomme",
+          "grams": 150
+        }
+      ]
+    },
+    {
+      "label": "Vendredi",
+      "meals": [
+        {
+          "slot": "petit-dej",
+          "recipeId": "petit-dej-oeufs-pain"
+        },
+        {
+          "slot": "dejeuner",
+          "recipeId": "gamelle-poulet-tikka",
+          "portions": 1
+        },
+        {
+          "slot": "collation",
+          "recipeId": "collation-fb-cacao-amandes"
+        },
+        {
+          "slot": "diner",
+          "recipeId": "diner-omelette-5-oeufs-champignons",
           "portions": 1
         },
         {
@@ -43,124 +176,6 @@
       ]
     },
     {
-      "label": "Mardi",
-      "meals": [
-        {
-          "slot": "petit-dej",
-          "recipeId": "petit-dej-skyr-cacahuete"
-        },
-        {
-          "slot": "dejeuner",
-          "recipeId": "gamelle-boeuf-carottes",
-          "portions": 1
-        },
-        {
-          "slot": "collation",
-          "recipeId": "collation-fb-poire-noix"
-        },
-        {
-          "slot": "diner",
-          "recipeId": "diner-dinde-courgettes-poivrons-pdt",
-          "portions": 1
-        },
-        {
-          "slot": "collation",
-          "recipeId": "shaker-whey-eau"
-        },
-        {
-          "slot": "extra",
-          "foodId": "pain-complet",
-          "grams": 60
-        }
-      ]
-    },
-    {
-      "label": "Mercredi",
-      "meals": [
-        {
-          "slot": "petit-dej",
-          "recipeId": "petit-dej-oeufs-pain"
-        },
-        {
-          "slot": "dejeuner",
-          "recipeId": "gamelle-boeuf-carottes",
-          "portions": 1
-        },
-        {
-          "slot": "collation",
-          "recipeId": "collation-fb-cacao-amandes"
-        },
-        {
-          "slot": "diner",
-          "recipeId": "gamelle-porc-champignons-semoule",
-          "portions": 1
-        },
-        {
-          "slot": "collation",
-          "recipeId": "shaker-whey-eau"
-        },
-        {
-          "slot": "extra",
-          "foodId": "pain-complet",
-          "grams": 60
-        }
-      ]
-    },
-    {
-      "label": "Jeudi",
-      "meals": [
-        {
-          "slot": "petit-dej",
-          "recipeId": "petit-dej-skyr-cacahuete"
-        },
-        {
-          "slot": "dejeuner",
-          "recipeId": "gamelle-porc-champignons-semoule",
-          "portions": 1
-        },
-        {
-          "slot": "collation",
-          "recipeId": "collation-fb-poire-noix"
-        },
-        {
-          "slot": "diner",
-          "recipeId": "diner-colin-tomates-courgettes-pdt",
-          "portions": 1
-        },
-        {
-          "slot": "collation",
-          "recipeId": "shaker-whey-eau"
-        }
-      ]
-    },
-    {
-      "label": "Vendredi",
-      "meals": [
-        {
-          "slot": "petit-dej",
-          "recipeId": "petit-dej-oeufs-pain"
-        },
-        {
-          "slot": "dejeuner",
-          "recipeId": "gamelle-porc-champignons-semoule",
-          "portions": 1
-        },
-        {
-          "slot": "collation",
-          "recipeId": "collation-fb-cacao-amandes"
-        },
-        {
-          "slot": "diner",
-          "recipeId": "diner-saumon-courgettes-pdt",
-          "portions": 1
-        },
-        {
-          "slot": "collation",
-          "recipeId": "shaker-whey-eau"
-        }
-      ]
-    },
-    {
       "label": "Samedi",
       "meals": [
         {
@@ -168,25 +183,36 @@
           "recipeId": "petit-dej-skyr-cacahuete"
         },
         {
-          "slot": "dejeuner",
-          "estimated": {
-            "kcal": 1100,
-            "proteinG": 30,
-            "fatG": 55,
-            "carbsG": 120,
-            "fiberG": 6
-          },
-          "estimatedType": "friterie",
-          "note": "Baraque à frites"
+          "slot": "collation",
+          "recipeId": "shaker-whey-eau"
         },
         {
           "slot": "collation",
           "recipeId": "shaker-whey-eau"
         },
         {
+          "slot": "dejeuner",
+          "estimated": {
+            "kcal": 800,
+            "proteinG": 25,
+            "fatG": 35,
+            "carbsG": 90,
+            "fiberG": 4
+          },
+          "estimatedType": "sur-le-pouce",
+          "note": "Repas de voyage — réel à saisir"
+        },
+        {
           "slot": "diner",
-          "recipeId": "diner-omelette-soupe-legumes",
-          "portions": 1
+          "estimated": {
+            "kcal": 800,
+            "proteinG": 25,
+            "fatG": 35,
+            "carbsG": 90,
+            "fiberG": 4
+          },
+          "estimatedType": "sur-le-pouce",
+          "note": "Repas de voyage — réel à saisir"
         }
       ]
     },
@@ -195,25 +221,39 @@
       "meals": [
         {
           "slot": "petit-dej",
-          "recipeId": "petit-dej-oeufs-pain"
-        },
-        {
-          "slot": "dejeuner",
-          "recipeId": "diner-saumon-brocoli-pdt",
-          "portions": 1
-        },
-        {
-          "slot": "collation",
-          "recipeId": "collation-fb-cacao-amandes"
-        },
-        {
-          "slot": "diner",
-          "recipeId": "dejeuner-salade-lentilles",
-          "portions": 1
+          "recipeId": "petit-dej-skyr-cacahuete"
         },
         {
           "slot": "collation",
           "recipeId": "shaker-whey-eau"
+        },
+        {
+          "slot": "collation",
+          "recipeId": "shaker-whey-eau"
+        },
+        {
+          "slot": "dejeuner",
+          "estimated": {
+            "kcal": 800,
+            "proteinG": 25,
+            "fatG": 35,
+            "carbsG": 90,
+            "fiberG": 4
+          },
+          "estimatedType": "sur-le-pouce",
+          "note": "Repas de voyage — réel à saisir"
+        },
+        {
+          "slot": "diner",
+          "estimated": {
+            "kcal": 800,
+            "proteinG": 25,
+            "fatG": 35,
+            "carbsG": 90,
+            "fiberG": 4
+          },
+          "estimatedType": "sur-le-pouce",
+          "note": "Repas de voyage — réel à saisir"
         }
       ]
     }
