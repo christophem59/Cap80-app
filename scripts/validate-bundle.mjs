@@ -240,12 +240,15 @@ const profileArg = (() => {
 })()
 let basePlan
 let planSource
+/** Profil complet quand il est fourni : le BMR en a besoin (sexe, taille, naissance). */
+let baseProfile = null
 if (profileArg) {
   try {
     const env = JSON.parse(readFileSync(profileArg, 'utf8'))
     const prof = env.profile ?? env
     if (!prof?.plan?.phases) throw new Error('pas de plan.phases')
     basePlan = prof.plan
+    baseProfile = prof
     planSource = `profil réel (${profileArg})`
   } catch (e) {
     err(`--profile « ${profileArg} » illisible : ${e.message}`)
@@ -625,6 +628,38 @@ if (bundle.target) {
       if (isNum(v) && isNum(valeurPhase) && v !== valeurPhase)
         ecarts.push(`${champPhase} ${valeurPhase} → ${v} ${unite}`)
     }
+    /* Une cible d'ENTRETIEN se recalcule à l'entrée dans la phase, jamais à sa
+       déclaration.
+
+       Elle ne décrit rien d'autre que la dépense du moment : BMR du poids courant ×
+       facteur d'activité. Écrite des mois à l'avance, elle fige un facteur qui aura
+       bougé — c'est exactement ce qui est arrivé à `break2`, resté à 2 850 kcal (calcul
+       au facteur 1,55) alors que 1,40 donne 2 630. Appliquée telle quelle, la pause
+       aurait surnourri de 220 kcal/jour, soit près de 1,6 kg sur une semaine censée
+       laisser le poids immobile.
+
+       Le contrôle ne tombe qu'au moment utile : quand un bundle vise cette phase. Le
+       poids retenu est `targetWeightAtEndKg` — en entretien le poids ne bouge pas, donc
+       le jalon de fin vaut aussi le poids d'entrée. */
+    if (phase.kind === 'maintenance' && baseProfile) {
+      const { heightCm, birthYear, sex, activityFactor } = baseProfile
+      const kg = phase.targetWeightAtEndKg
+      if ([heightCm, birthYear, kg, activityFactor].every((x) => typeof x === 'number')) {
+        const age = new Date().getFullYear() - birthYear
+        const bmr = 10 * kg + 6.25 * heightCm - 5 * age + (sex === 'female' ? -161 : 5)
+        const attendu = bmr * activityFactor
+        if (isNum(phase.targetKcal) && Math.abs(phase.targetKcal - attendu) > 150) {
+          err(
+            `Phase d'entretien « ${phase.label} » : cible ${phase.targetKcal} kcal, ` +
+              `dépense calculée ${attendu.toFixed(0)} (BMR ${bmr.toFixed(0)} à ${kg} kg × ` +
+              `facteur ${activityFactor}) — écart ${Math.abs(phase.targetKcal - attendu).toFixed(0)}.\n` +
+              `    → Une cible d'entretien se recalcule à l'entrée dans la phase. Celle-ci ` +
+              `porte un facteur périmé : corrige le PROFIL, pas le bundle.`,
+          )
+        }
+      }
+    }
+
     const butPas = basePlan.stepGoals?.[phase.id]
     if (isNum(t.stepGoal) && isNum(butPas) && t.stepGoal !== butPas)
       ecarts.push(`pas ${butPas} → ${t.stepGoal}`)

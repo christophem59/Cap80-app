@@ -192,6 +192,54 @@ dans son objet `estimated`.
 
 ---
 
+## 5 bis. Les six catégories de repas extérieur (`estimatedType`)
+
+Six catégories, et **aucune septième**. Elles existent pour une seule raison : comparer le
+forfait prévu au réel constaté, par catégorie, et affiner les forfaits avec le temps. Une
+catégorie de plus n'ajoute pas de précision tant que la boucle de mesure n'a rien mesuré —
+c'est l'erreur du facteur 1,45, qui décrivait le protocole au lieu de la mesure.
+
+| Type | Définition | Forfait |
+|---|---|---|
+| `sur-le-pouce` | Mangé debout ou en transport. Sandwich, salade de supérette. Pas de plat chaud. | à estimer |
+| `dejeuner-resto` | Midi au restaurant. Plat, plus une entrée OU un dessert, éventuellement un verre. | à estimer |
+| `resto-soir` | Dîner au restaurant. Entrée, plat, dessert, alcool. | à estimer |
+| `apero-dinatoire` | Pas de plat. Petites portions grasses et salées sur plusieurs heures, alcool. | à estimer |
+| `repas-amis` | Repas complet chez des particuliers. Portions non maîtrisées, on resserre, alcool et dessert. | à estimer |
+| `friterie` | Gras et féculent sans légume, en snack. Burger-frites, kebab, fricadelle. | **1700 kcal · 50 P · 10 fib** |
+
+**Un seul de ces forfaits est mesuré**, et la table le dit : `friterie`, relevé le
+12/12/2026 à 1 695 kcal. Il valait 1 100 dans le bundle de cette semaine-là — 595 kcal
+d'erreur, dans le sens qui flatte. Les cinq autres n'ont encore produit aucune donnée : le
+champ `estimatedType` ne s'écrit au journal que si l'utilisateur tape la proposition, ce
+qu'il ne fait pas — il saisit ce qu'il a mangé. Zéro occurrence en quatre mois.
+
+Deux règles, donc :
+
+- **En cas de doute entre deux catégories, prendre la plus haute.** Sous-estimer est le
+  mode d'échec qui flatte, et c'est celui qui ne se voit pas.
+- **Un forfait non mesuré est une hypothèse, pas une valeur.** Il se corrige par la mesure,
+  jamais par le raisonnement.
+
+---
+
+## 5 ter. Cibles d'entretien : recalculées à l'entrée, jamais à la déclaration
+
+Une phase `kind: "maintenance"` ne décrit rien d'autre que la dépense du moment :
+**BMR du poids courant × facteur d'activité**. Déclarée des mois à l'avance, elle fige un
+facteur qui aura bougé.
+
+C'est arrivé : `break2` portait 2 850 kcal, calculé au facteur 1,55 de septembre. À 1,40 la
+même phase vaut 2 630. Appliquée telle quelle, une semaine censée laisser le poids immobile
+aurait surnourri de 220 kcal/jour.
+
+Le validateur le contrôle désormais au moment utile — quand un bundle vise une phase
+d'entretien — en recalculant depuis `targetWeightAtEndKg` (en entretien le poids ne bouge
+pas, le jalon de fin vaut donc le poids d'entrée). Au-delà de 150 kcal d'écart, il refuse et
+dit quoi corriger : **le profil, pas le bundle**.
+
+---
+
 ## 6. Checklist avant envoi
 - [ ] JSON valide, un seul objet englobant.
 - [ ] **`foodsVersion`** recopié depuis le `foods.json` utilisé.

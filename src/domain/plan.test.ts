@@ -27,6 +27,58 @@ describe('phaseForCalendarWeek', () => {
     expect(phaseForCalendarWeek(plan, 80)?.id).toBe('p4')
   })
 
+  /* Pause IMBRIQUÉE dans une phase longue — la forme qu'a prise la pause des fêtes
+     (S18–S19 à l'intérieur de p2). Deux phases couvrent alors la même semaine, et
+     c'est la plus étroite qui doit gagner, quel que soit l'ordre du tableau. */
+  describe('pause imbriquée dans une phase longue', () => {
+    /* Calendrier réel après insertion : p2 s'étend de deux semaines pour garder ses
+       14 semaines de déficit, et tout ce qui suit se décale d'autant. Les bornes ne se
+       chevauchent qu'en s'emboîtant — deux phases de même largeur sur une même semaine
+       seraient un plan mal formé, que rien ici ne cherche à départager. */
+    const p = (id: string) => plan.phases.find((x) => x.id === id)!
+    const avecFetes: Plan = {
+      ...plan,
+      phases: [
+        p('p0'),
+        p('p1'),
+        p('break1'),
+        { ...p('p2'), endCalendarWeek: 29 },
+        { ...p('break1'), id: 'fetes', startCalendarWeek: 18, endCalendarWeek: 19 },
+        { ...p('break2'), startCalendarWeek: 30, endCalendarWeek: 30 },
+        { ...p('p3'), startCalendarWeek: 31, endCalendarWeek: 46 },
+        { ...p('p4'), startCalendarWeek: 47 },
+      ],
+    }
+
+    it('la pause l’emporte sur la phase qui la contient', () => {
+      expect(phaseForCalendarWeek(avecFetes, 17)?.id).toBe('p2')
+      expect(phaseForCalendarWeek(avecFetes, 18)?.id).toBe('fetes')
+      expect(phaseForCalendarWeek(avecFetes, 19)?.id).toBe('fetes')
+      expect(phaseForCalendarWeek(avecFetes, 20)?.id).toBe('p2')
+      expect(phaseForCalendarWeek(avecFetes, 29)?.id).toBe('p2')
+      expect(phaseForCalendarWeek(avecFetes, 30)?.id).toBe('break2')
+      expect(phaseForCalendarWeek(avecFetes, 31)?.id).toBe('p3')
+      expect(phaseForCalendarWeek(avecFetes, 47)?.id).toBe('p4')
+    })
+
+    it('et l’ordre du tableau n’y change rien', () => {
+      // Trier par semaine de début est le premier réflexe de qui ouvre le fichier.
+      const trie: Plan = {
+        ...avecFetes,
+        phases: [...avecFetes.phases].sort((a, b) => a.startCalendarWeek - b.startCalendarWeek),
+      }
+      expect(phaseForCalendarWeek(trie, 18)?.id).toBe('fetes')
+      expect(phaseForCalendarWeek(trie, 20)?.id).toBe('p2')
+    })
+
+    it('la pause imbriquée décale bien les semaines de déficit', () => {
+      // Sans elle, S20 est la 20e semaine de déficit ; avec elle, la 18e.
+      expect(deficitWeekFromCalendarWeek(plan, 20)).toBe(19)
+      expect(deficitWeekFromCalendarWeek(avecFetes, 20)).toBe(17)
+      expect(deficitWeekFromCalendarWeek(avecFetes, 18)).toBeNull()
+    })
+  })
+
   it('repère les pauses', () => {
     expect(isPauseWeek(plan, 13)).toBe(true)
     expect(isPauseWeek(plan, 28)).toBe(true)

@@ -10,13 +10,35 @@ import type { Plan, Phase } from './types'
 // Une « pause » est une phase de kind 'maintenance'. Ces semaines n'ont pas de
 // deficitWeek et décalent les semaines suivantes dans le calendrier réel.
 
-/** Phase couvrant une semaine calendaire donnée, ou null si aucune. */
+/**
+ * Phase couvrant une semaine calendaire donnée, ou null si aucune.
+ *
+ * Quand plusieurs phases couvrent la semaine, LA PLUS ÉTROITE gagne. C'est ce qui
+ * permet d'écrire une pause à l'intérieur d'une phase longue — la pause des fêtes
+ * (S18–S19) vit dans p2 (S14–S29) — sans découper p2 en deux. Un découpage coûterait
+ * cher : `stepGoals` et `adjustments.json` sont indexés par identifiant de phase, et
+ * un « p2a / p2b » orphelinerait les deux.
+ *
+ * On ne se fie SURTOUT PAS à l'ordre du tableau : trier les phases par semaine de
+ * début est le premier réflexe de quiconque ouvre ce fichier, et cela effacerait
+ * silencieusement les pauses imbriquées.
+ */
 export function phaseForCalendarWeek(plan: Plan, cw: number): Phase | null {
+  let meilleure: Phase | null = null
+  let largeurMin = Infinity
   for (const p of plan.phases) {
     const end = p.endCalendarWeek ?? Infinity
-    if (cw >= p.startCalendarWeek && cw <= end) return p
+    if (cw < p.startCalendarWeek || cw > end) continue
+    /* Une phase ouverte (endCalendarWeek null) a une largeur infinie : sans le
+       `meilleure === null`, la toute première candidate ne serait jamais retenue,
+       puisque Infinity < Infinity est faux — et p4 renverrait null. */
+    const largeur = end - p.startCalendarWeek
+    if (meilleure === null || largeur < largeurMin) {
+      largeurMin = largeur
+      meilleure = p
+    }
   }
-  return null
+  return meilleure
 }
 
 /** true si la semaine calendaire est une pause (phase de maintenance). */
