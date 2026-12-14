@@ -524,6 +524,26 @@ if (bundle.week) {
       kcal += mm.kcal; prot += mm.proteinG; fib += mm.fiberG
       details.push({ desc: m.recipeId ?? m.foodId ?? (m.estimated ? 'estimé' : '?'), kcal: mm.kcal, prot: mm.proteinG })
     }
+    /* Les quatre repas principaux doivent être couverts.
+
+       `src/data/repas.test.ts` pose déjà cette règle, mais APRÈS application : un jour
+       amputé passait donc le validateur, s'écrivait dans `week.default.json`, et ne se
+       voyait qu'au rouge de la suite de tests — la semaine déjà réécrite. La S17 l'a
+       montré, avec un samedi et un dimanche réduits au petit-déjeuner, soit 575 kcal
+       chacun et une moyenne de semaine à 1 863 pour une cible à 2 350.
+
+       Un jour sans déjeuner ni dîner n'est pas un jour « libre » : l'onglet Propositions
+       n'affiche que ce qu'il trouve, et le reste s'improvise — exactement ce que le plan
+       sert à éviter. Pour laisser un repas à l'extérieur, c'est `estimated` qu'il faut
+       poser, avec ses macros figées, pas un trou. */
+    const absents = RECIPE_SLOTS.filter((s) => !meals.some((m) => m.slot === s))
+    if (absents.length)
+      err(
+        `week ${d.label} : repas manquant(s) — ${absents.join(', ')}.\n` +
+          `    → Un jour couvre les quatre repas principaux. Pour un repas pris dehors, ` +
+          `déclare un « estimated » (kcal + protéines au minimum), jamais un jour vide.`,
+      )
+
     dayComputed.push({ label: d.label, kcal, proteinG: prot, fiberG: fib, meals: details })
   }
 
@@ -618,7 +638,20 @@ if (bundle.target) {
   // Les moyennes réelles doivent rester proches de la cible annoncée.
   if (isNum(t.targetKcal) && dayComputed.length) {
     const avg = dayComputed.reduce((s, d) => s + d.kcal, 0) / dayComputed.length
-    if (Math.abs(avg - t.targetKcal) > 150)
+    /* Deux seuils, parce qu'un écart de moyenne ne veut pas dire la même chose selon
+       son ampleur. Jusqu'à 300 kcal/jour, c'est la respiration normale d'une semaine
+       (un repas dehors, un batch qui tombe juste). Au-delà, ce sont 2 100 kcal sur la
+       semaine, soit près de 300 g de poids : la semaine ne décrit plus la phase que le
+       programme a décidée, et l'appliquer reviendrait à changer la cible en douce. */
+    const ecart = Math.abs(avg - t.targetKcal)
+    if (ecart > 300)
+      err(
+        `Moyenne calculée ${avg.toFixed(0)} kcal vs cible ${t.targetKcal} ` +
+          `(écart ${ecart.toFixed(0)}/jour, soit ${(ecart * 7).toFixed(0)} kcal sur la semaine).\n` +
+          `    → La semaine ne suit plus la phase décidée. Corrige le bundle, ou fais ` +
+          `changer la cible dans le programme — pas l'un en croyant faire l'autre.`,
+      )
+    else if (ecart > 150)
       warn(`Moyenne calculée ${avg.toFixed(0)} kcal vs cible ${t.targetKcal} (écart > 150).`)
   }
 } else if (bundle.week) {
